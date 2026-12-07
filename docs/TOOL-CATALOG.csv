@@ -1,0 +1,71 @@
+toolId,title,category,routePath,allowedInputExtensions,outputFormat,acceptMultiple,maxFiles,multiOutput,maxPages,maxFileSizeMB,featureFlag,status
+jpg-to-png,JPG to PNG,images,/convert/jpg-to-png,".jpg,.jpeg",PNG,false,1,false,,25,,active
+png-to-jpg,PNG to JPG,images,/convert/png-to-jpg,.png,JPG,false,1,false,,25,,active
+webp-to-jpg,WEBP to JPG,images,/convert/webp-to-jpg,.webp,JPG,false,1,false,,25,,active
+jpg-to-webp,JPG to WEBP,images,/convert/jpg-to-webp,".jpg,.jpeg",WEBP,false,1,false,,25,,active
+image-compressor,Image Compressor,images,/tools/image-compressor,".jpg,.jpeg,.png,.webp",Compressed Image,false,1,false,,25,,active
+image-resizer,Image Resizer,images,/tools/image-resizer,".jpg,.jpeg,.png,.webp",Resized Image,false,1,false,,25,,active
+images-to-pdf,Images to PDF,pdf,/tools/images-to-pdf,".jpg,.jpeg,.png,.webp",PDF,true,20,false,,25,,active
+merge-pdf,Merge PDF,pdf,/tools/merge-pdf,.pdf,Merged PDF,true,10,false,50,25,,active
+split-pdf,Split PDF,pdf,/tools/split-pdf,.pdf,PDFs + ZIP,false,1,true,50,25,,active
+pdf-to-jpg,PDF to JPG,pdf,/convert/pdf-to-jpg,.pdf,JPGs + ZIP,false,1,true,10,25,,active
+image-to-text,Image to Text (OCR),ocr,/tools/image-to-text,".jpg,.jpeg,.png,.webp","Editable Text / .TXT / .MD",false,1,false,,25,,active
+pdf-to-text,PDF to Text,ocr,/tools/pdf-to-text,.pdf,"Editable Text / .TXT / .MD",false,1,false,10,25,,active
+searchable-pdf,Searchable PDF,ocr,/tools/searchable-pdf,.pdf,Searchable PDF,false,1,false,10,25,ENABLE_SEARCHABLE_PDF,disabled_by_flag
+png-to-webp,PNG to WEBP,images,/convert/png-to-webp,.png,WEBP,false,1,false,,25,,active
+webp-to-png,WEBP to PNG,images,/convert/webp-to-png,.webp,PNG,false,1,false,,25,,active
+heic-to-jpg,HEIC to JPG,images,/convert/heic-to-jpg,".heic,.heif",JPG,false,1,false,,25,ENABLE_HEIC_SUPPORT,disabled_by_flag
+crop-image,Crop Image,images,/tools/crop-image,".jpg,.jpeg,.png,.webp",Cropped Image,false,1,false,,25,,active
+rotate-image,Rotate Image,images,/tools/rotate-image,".jpg,.jpeg,.png,.webp",Rotated Image,false,1,false,,25,,active
+flip-image,Flip Image,images,/tools/flip-image,".jpg,.jpeg,.png,.webp",Flipped Image,false,1,false,,25,,active
+watermark-image,Watermark Image,images,/tools/watermark-image,".jpg,.jpeg,.png,.webp",Watermarked Image,false,1,false,,25,,active
+image-metadata,Image Metadata Viewer & Remover,images,/tools/image-metadata,".jpg,.jpeg,.png,.webp",Clean Image + Report,false,1,false,,25,,active
+image-base64,Image Base64 Encoder & Decoder,images,/tools/image-base64,".jpg,.jpeg,.png,.webp,.txt",Base64 Data URI / Image,false,1,false,,5,,active
+favicon-generator,Favicon Generator (PNG/JPG to ICO),images,/tools/favicon-generator,".png,.jpg,.jpeg,.webp",ICO + PNGs + ZIP,false,1,true,,25,,active
+compress-pdf,Compress PDF,pdf,/tools/compress-pdf,.pdf,Compressed PDF,false,1,false,50,25,,active
+pdf-to-png,PDF to PNG,pdf,/convert/pdf-to-png,.pdf,PNGs + ZIP,false,1,true,10,25,,active
+rotate-pdf,Rotate PDF Pages,pdf,/tools/rotate-pdf,.pdf,Rotated PDF,false,1,false,50,25,,active
+organize-pdf,Organize & Reorder PDF Pages,pdf,/tools/organize-pdf,.pdf,Reordered PDF,false,1,false,50,25,,active
+delete-pdf-pages,Delete PDF Pages,pdf,/tools/delete-pdf-pages,.pdf,Trimmed PDF,false,1,false,50,25,,active
+watermark-pdf,Add Watermark to PDF,pdf,/tools/watermark-pdf,.pdf,Watermarked PDF,false,1,false,50,25,,active
+page-numbers-pdf,Add Page Numbers to PDF,pdf,/tools/page-numbers-pdf,.pdf,Numbered PDF,false,1,false,50,25,,active
+extract-pdf-images,Extract Images from PDF,pdf,/tools/extract-pdf-images,.pdf,PNGs + ZIP,false,1,true,20,25,,active
+protect-pdf,Protect PDF (Add Password),pdf,/tools/protect-pdf,.pdf,Encrypted PDF,false,1,false,50,25,,active
+unlock-pdf,Unlock PDF (With Known Password),pdf,/tools/unlock-pdf,.pdf,Unlocked PDF,false,1,false,50,25,,active
+docx-to-pdf,DOCX to PDF (Word to PDF),documents,/convert/docx-to-pdf,.docx,PDF,false,1,false,,25,,active
+xlsx-to-pdf,XLSX to PDF (Excel to PDF),documents,/convert/xlsx-to-pdf,.xlsx,PDF,false,1,false,,25,,active
+pptx-to-pdf,PPTX to PDF (PowerPoint to PDF),documents,/convert/pptx-to-pdf,.pptx,PDF,false,1,false,,25,,active
+html-to-pdf,HTML to PDF,documents,/convert/html-to-pdf,".html,.htm",PDF,false,1,false,,10,,active
+txt-to-pdf,TXT to PDF (Text to PDF),documents,/convert/txt-to-pdf,.txt,PDF,false,1,false,,10,,active
+csv-to-xlsx,CSV to XLSX (CSV to Excel),documents,/convert/csv-to-xlsx,.csv,XLSX,false,1,false,,15,,active
+image-to-docx,Image to Word (OCR to DOCX),ocr,/tools/image-to-docx,".jpg,.jpeg,.png,.webp",DOCX + Editable Text,false,1,false,,25,,active
+avif-to-jpg,AVIF to JPG,images,/convert/avif-to-jpg,.avif,JPG,false,1,false,,25,,active
+avif-to-png,AVIF to PNG,images,/convert/avif-to-png,.avif,PNG,false,1,false,,25,,active
+image-to-avif,JPG / PNG to AVIF,images,/convert/image-to-avif,".jpg,.jpeg,.png,.webp",AVIF,false,1,false,,25,,active
+svg-to-png,SVG to PNG,images,/convert/svg-to-png,.svg,PNG,false,1,false,,10,,active
+svg-to-jpg,SVG to JPG,images,/convert/svg-to-jpg,.svg,JPG,false,1,false,,10,,active
+tiff-to-jpg,TIFF to JPG,images,/convert/tiff-to-jpg,".tif,.tiff",JPG / ZIP,false,1,true,10,25,,active
+tiff-to-png,TIFF to PNG,images,/convert/tiff-to-png,".tif,.tiff",PNG / ZIP,false,1,true,10,25,,active
+tiff-to-pdf,TIFF to PDF,pdf,/convert/tiff-to-pdf,".tif,.tiff",PDF,false,1,false,10,25,,active
+heic-to-png,HEIC to PNG,images,/convert/heic-to-png,".heic,.heif",PNG,false,1,false,,25,ENABLE_HEIC_SUPPORT,disabled_by_flag
+image-grayscale,Grayscale & Black-and-White Image Filter,images,/tools/image-grayscale,".jpg,.jpeg,.png,.webp",Grayscale / B&W Image,false,1,false,,25,,active
+invert-image,Invert Image Colors,images,/tools/invert-image,".jpg,.jpeg,.png,.webp",Inverted Image,false,1,false,,25,,active
+xlsx-to-csv,XLSX to CSV (Excel to CSV),documents,/convert/xlsx-to-csv,.xlsx,CSV,false,1,false,,15,,active
+json-to-csv,JSON to CSV,documents,/convert/json-to-csv,.json,CSV,false,1,false,,10,,active
+csv-to-json,CSV to JSON,documents,/convert/csv-to-json,.csv,JSON,false,1,false,,10,,active
+markdown-to-html,Markdown to HTML,documents,/convert/markdown-to-html,".md,.markdown,.txt",Sanitized HTML,false,1,false,,5,,active
+add-signature-pdf,Add Signature to PDF,pdf,/tools/add-signature-pdf,.pdf,Signed PDF,false,1,false,50,25,,active
+flatten-pdf,Flatten PDF Forms,pdf,/tools/flatten-pdf,.pdf,Flattened PDF + Report,false,1,false,50,25,,active
+pdf-grayscale,Grayscale PDF (Black & White PDF),pdf,/tools/pdf-grayscale,.pdf,Grayscale PDF,false,1,false,10,25,,active
+crop-pdf-margins,Crop PDF Margins,pdf,/tools/crop-pdf-margins,.pdf,Cropped PDF,false,1,false,50,25,,active
+pdf-repair,Repair PDF (Best-Effort Recovery),pdf,/tools/pdf-repair,.pdf,Recovered PDF + Report,false,1,false,50,25,,active
+create-zip,Create ZIP Archive,documents,/tools/create-zip,".jpg,.jpeg,.png,.webp,.pdf,.txt,.csv,.json,.md,.docx,.xlsx,.pptx",ZIP Archive,true,20,false,,25,,active
+extract-zip,Extract ZIP Archive (Unzip Online),documents,/tools/extract-zip,.zip,Extracted Files + Manifest,false,1,true,,25,,active
+privacy-scrub,Privacy Scrub & Metadata Verifier,images,/tools/privacy-scrub,".jpg,.jpeg,.png,.webp",Scrubbed File + Verification Report,false,1,false,,25,,active
+pdf-to-docx,PDF to Word (PDF to DOCX),documents,/convert/pdf-to-docx,.pdf,DOCX + Text Preview,false,1,false,10,25,,active
+pdf-table-extractor,PDF Table Extractor (PDF to Excel & CSV),documents,/tools/pdf-table-extractor,.pdf,XLSX + CSV + Preview,false,1,true,10,25,,active
+json-to-xlsx,JSON to Excel (JSON to XLSX),documents,/convert/json-to-xlsx,.json,XLSX,false,1,false,,10,,active
+markdown-to-pdf,Markdown to PDF,documents,/convert/markdown-to-pdf,".md,.markdown,.txt",PDF,false,1,false,,10,,active
+epub-to-pdf,EPUB to PDF (Ebook to PDF),documents,/convert/epub-to-pdf,.epub,PDF + Chapter Preview,false,1,false,,25,,active
+epub-to-txt,EPUB to TXT (Extract Ebook Text),documents,/convert/epub-to-txt,.epub,TXT / MD + Preview,false,1,false,,25,,active
+extract-tar-gz,Extract TAR / TAR.GZ Archive,documents,/tools/extract-tar-gz,".tar,.gz,.tgz",Extracted Files + ZIP,false,1,true,,25,,active

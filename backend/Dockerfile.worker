@@ -1,0 +1,49 @@
+FROM node:20-bookworm-slim AS builder
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm ci
+
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
+
+FROM node:20-bookworm-slim AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV OMP_THREAD_LIMIT=1
+ENV JOB_TEMP_DIR=/tmp/fileconvert-jobs
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+      ca-certificates \
+      poppler-utils \
+      qpdf \
+      tesseract-ocr \
+      tesseract-ocr-eng \
+      tesseract-ocr-ara \
+      libreoffice-writer \
+      libreoffice-calc \
+      libreoffice-impress \
+      fonts-dejavu-core \
+      fonts-noto-core \
+      python3 \
+      python3-pip \
+      libvips42 && \
+    pip3 install --no-cache-dir --break-system-packages pdf2docx && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN groupadd --system --gid 1001 workergrp && \
+    useradd --system --uid 1001 --gid workergrp workerusr && \
+    mkdir -p /tmp/fileconvert-jobs && \
+    chown -R workerusr:workergrp /tmp/fileconvert-jobs
+
+COPY package.json package-lock.json* ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=builder --chown=workerusr:workergrp /app/dist ./dist
+COPY --from=builder --chown=workerusr:workergrp /app/src/engines/pdf_to_docx_runner.py ./src/engines/pdf_to_docx_runner.py
+
+USER workerusr
+
+CMD ["node", "dist/worker/index.js"]

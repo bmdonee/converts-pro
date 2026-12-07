@@ -1,0 +1,6 @@
+{
+  "name": "FileConvert.app",
+  "description": "A simple online workspace to convert, compress, and extract information from everyday image and PDF files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

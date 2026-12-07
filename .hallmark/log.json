@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "date": "2026-11-28",
+  "shape": "Workbench (home, tool pages) + Catalogue (directory, categories)",
+  "theme": "Cobalt (by request)",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "Counter: head left on columns 1-6, the live workbench on 7-12",
+  "nav": "edge-aligned mast, category menus, usage and account keys",
+  "footer": "colophon index",
+  "imagery": "the product built live, no photographs",
+  "photos": [],
+  "entry": "full visual redesign of the FileConvert.app Next.js frontend",
+  "fingerprint": "Left-margin|Two-column asymmetric|Hairline|Solid|None|None",
+  "sections": [
+   "Hero (live workbench)",
+   "Popular tools",
+   "Category index",
+   "How it works",
+   "Trust band",
+   "FAQ",
+   "Footer"
+  ],
+  "signature": "the live workbench, a graphite header over a real dropzone",
+  "waived": [],
+  "prompt": "/hallmark redesign src/"
+ }
+]

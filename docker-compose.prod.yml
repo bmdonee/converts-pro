@@ -1,0 +1,245 @@
+# services:
+#   caddy:
+#     image: caddy:2-alpine
+#     container_name: fileconvert-caddy
+#     restart: unless-stopped
+#     ports:
+#       - "80:80"
+#       - "443:443"
+#     environment:
+#       SITE_HOSTNAME: ${SITE_HOSTNAME:-localhost}
+#     volumes:
+#       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+#       - caddy_data:/data
+#       - caddy_config:/config
+#     depends_on:
+#       - web
+#       - api
+#     networks:
+#       - internal
+
+#   web:
+#     build:
+#       context: .
+#       dockerfile: Dockerfile
+#       args:
+#         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://fileconvert.app}
+#         NEXT_PUBLIC_API_MODE: live
+#         NEXT_PUBLIC_API_BASE_URL: /api
+#     container_name: fileconvert-web
+#     restart: unless-stopped
+#     read_only: true
+#     tmpfs:
+#       - /tmp:size=64M,mode=1777
+#     security_opt:
+#       - no-new-privileges:true
+#     cap_drop:
+#       - ALL
+#     depends_on:
+#       - api
+#     networks:
+#       - internal
+
+#   api:
+#     build:
+#       context: ./backend
+#       dockerfile: Dockerfile.api
+#     container_name: fileconvert-api
+#     restart: unless-stopped
+#     read_only: true
+#     tmpfs:
+#       - /tmp:size=64M,mode=1777
+#     security_opt:
+#       - no-new-privileges:true
+#     cap_drop:
+#       - ALL
+#     env_file:
+#       - ./backend/.env
+#     environment:
+#       NODE_ENV: production
+#       PORT: 4000
+#       HOST: 0.0.0.0
+#       DATABASE_URL: postgresql://${POSTGRES_USER:-fileconvert}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-fileconvert}
+#     depends_on:
+#       db:
+#         condition: service_healthy
+#     networks:
+#       - internal
+
+#   worker:
+#     build:
+#       context: ./backend
+#       dockerfile: Dockerfile.worker
+#     container_name: fileconvert-worker
+#     restart: unless-stopped
+#     read_only: true
+#     tmpfs:
+#       - /tmp/fileconvert-jobs:size=512M,mode=1777
+#     security_opt:
+#       - no-new-privileges:true
+#     cap_drop:
+#       - ALL
+#     pids_limit: 128
+#     deploy:
+#       resources:
+#         limits:
+#           cpus: "2.0"
+#           memory: 2048M
+#     env_file:
+#       - ./backend/.env
+#     environment:
+#       NODE_ENV: production
+#       JOB_TEMP_DIR: /tmp/fileconvert-jobs
+#       DATABASE_URL: postgresql://${POSTGRES_USER:-fileconvert}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-fileconvert}
+#     depends_on:
+#       db:
+#         condition: service_healthy
+#     networks:
+#       - internal
+
+#   db:
+#     image: postgres:16-alpine
+#     container_name: fileconvert-db-prod
+#     restart: unless-stopped
+#     environment:
+#       POSTGRES_USER: ${POSTGRES_USER:-fileconvert}
+#       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+#       POSTGRES_DB: ${POSTGRES_DB:-fileconvert}
+#     volumes:
+#       - pgdata_prod:/var/lib/postgresql/data
+#     healthcheck:
+#       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fileconvert} -d ${POSTGRES_DB:-fileconvert}"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 5
+#     networks:
+#       - internal
+
+# networks:
+#   internal:
+#     driver: bridge
+
+# volumes:
+#   pgdata_prod:
+#   caddy_data:
+#   caddy_config:
+
+
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://converts.pro}
+        NEXT_PUBLIC_API_MODE: live
+        NEXT_PUBLIC_API_BASE_URL: /api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3080
+      HOSTNAME: 0.0.0.0
+      BACKEND_INTERNAL_URL: http://api:4080
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://converts.pro}
+      NEXT_PUBLIC_API_MODE: live
+      NEXT_PUBLIC_API_BASE_URL: /api
+    expose:
+      - "3080"
+    depends_on:
+      - api
+    networks:
+      - converts-net
+      - dokploy-network
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4080
+      HOST: 0.0.0.0
+      DATABASE_URL: postgresql://${POSTGRES_USER:-converts}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-converts}
+      COOKIE_SECRET: ${COOKIE_SECRET}
+      IP_HASH_SALT: ${IP_HASH_SALT}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://converts.pro,https://www.converts.pro}
+      FRONTEND_URL: ${FRONTEND_URL:-https://converts.pro}
+      SUPER_ADMIN_EMAIL: ${SUPER_ADMIN_EMAIL:-admin@converts.pro}
+      SUPER_ADMIN_INITIAL_PASSWORD: ${SUPER_ADMIN_INITIAL_PASSWORD}
+      BYPASS_QUOTA_FOR_DEV: ${BYPASS_QUOTA_FOR_DEV:-false}
+      GUEST_DAILY_LIMIT: ${GUEST_DAILY_LIMIT:-5}
+      REGISTERED_FREE_DAILY_LIMIT: ${REGISTERED_FREE_DAILY_LIMIT:-10}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-Converts <noreply@converts.pro>}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-https://converts.pro/api/v1/auth/google/callback}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-mock_account_id}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-mock_access_key}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-mock_secret_key}
+      R2_BUCKET_NAME: ${R2_BUCKET_NAME:-converts-temp-private}
+      R2_ENDPOINT: ${R2_ENDPOINT:-https://mock_account_id.r2.cloudflarestorage.com}
+      JOB_TEMP_DIR: /tmp/fileconvert-jobs
+    volumes:
+      - shared_jobs_tmp:/tmp/fileconvert-jobs
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - converts-net
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.worker
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-converts}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-converts}
+      COOKIE_SECRET: ${COOKIE_SECRET}
+      IP_HASH_SALT: ${IP_HASH_SALT}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-1}
+      ENABLE_SEARCHABLE_PDF: ${ENABLE_SEARCHABLE_PDF:-false}
+      ENABLE_HEIC_SUPPORT: ${ENABLE_HEIC_SUPPORT:-false}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-mock_account_id}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-mock_access_key}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-mock_secret_key}
+      R2_BUCKET_NAME: ${R2_BUCKET_NAME:-converts-temp-private}
+      R2_ENDPOINT: ${R2_ENDPOINT:-https://mock_account_id.r2.cloudflarestorage.com}
+      JOB_TEMP_DIR: /tmp/fileconvert-jobs
+    volumes:
+      - shared_jobs_tmp:/tmp/fileconvert-jobs
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - converts-net
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-converts}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-converts}
+    volumes:
+      - pgdata_converts:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-converts} -d ${POSTGRES_DB:-converts}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - converts-net
+
+networks:
+  converts-net:
+    driver: bridge
+  dokploy-network:
+    external: true
+
+volumes:
+  pgdata_converts:
+  shared_jobs_tmp:
