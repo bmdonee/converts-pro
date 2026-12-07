@@ -18,9 +18,9 @@ function resolveSiteUrl(): string {
 }
 
 export const BRAND_CONFIG = {
-  name: 'FileConvert.app',
-  shortName: 'FileConvert',
-  provisionalNotice: 'Provisional working brand name · domain and trademark clearance pending prior to public launch.',
+  name: 'Converts',
+  shortName: 'Converts',
+  provisionalNotice: 'Converts.pro — Online image, PDF, document, and OCR conversion workspace.',
   tagline: 'A simple online workspace to convert, compress, and extract information from everyday image and PDF files.',
   description: 'Convert, compress, resize, merge, split, and extract text from everyday image and PDF files with 1-hour automatic file deletion.',
   siteUrl: resolveSiteUrl(),

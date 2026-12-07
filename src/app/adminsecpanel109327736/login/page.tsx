@@ -114,7 +114,7 @@ export default function DedicatedAdminLoginRoutePage() {
                 autoComplete="username"
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="admin@fileconvert.app"
+                placeholder="admin@converts.pro"
                 className="field"
               />
             </div>

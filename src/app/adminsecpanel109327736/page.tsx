@@ -1580,7 +1580,7 @@ export default function StealthSuperAdminPortalPage() {
                         required
                         value={newAdminEmail}
                         onChange={(e) => setNewAdminEmail(e.target.value)}
-                        placeholder="colleague@fileconvert.app"
+                        placeholder="colleague@converts.pro"
                         className="field text-xs"
                       />
                     </div>
@@ -1635,7 +1635,7 @@ export default function StealthSuperAdminPortalPage() {
                       Authorized Administrators ({team.length})
                     </h2>
                     <p className="mt-0.5 text-xs text-muted">
-                      The primary root Super Admin (admin@fileconvert.app) is protected against deletion.
+                      The primary root Super Admin (admin@converts.pro) is protected against deletion.
                     </p>
 
                     <div className="mt-4 overflow-x-auto">

@@ -21,7 +21,7 @@ export const CATEGORY_COPY: Record<
     summary: 'Convert between JPG, PNG, and WebP, reduce image weight, and resize dimensions with EXIF privacy stripping.',
     intro:
       'Convert everyday image formats, compress heavy screenshots and photos, and resize dimensions with aspect-ratio lock. All image tools support direct Ctrl+V clipboard paste and strip private EXIF/GPS camera metadata by default.',
-    seoTitle: 'Image Conversion, Compression & Resize Tools | FileConvert.app',
+    seoTitle: 'Image Conversion, Compression & Resize Tools | Converts.pro',
     seoDescription: 'Convert JPG, PNG, and WebP images, compress file sizes, and resize dimensions online with automatic EXIF privacy removal.',
   },
   pdf: {
@@ -32,7 +32,7 @@ export const CATEGORY_COPY: Record<
     summary: 'Assemble images into a PDF, merge, split, compress, rotate, watermark, number pages, or render pages to JPG and PNG.',
     intro:
       'Handle everyday PDF tasks without installing desktop software. Reorder multi-file batches visually, split or organize pages with bundled ZIP downloads, and render PDF pages as sharp JPGs or PNGs.',
-    seoTitle: 'PDF Merge, Split, Compress, Organize & Convert Tools | FileConvert.app',
+    seoTitle: 'PDF Merge, Split, Compress, Organize & Convert Tools | Converts.pro',
     seoDescription: 'Combine images into PDF, merge, split, compress, rotate, watermark, and convert PDF pages to JPG or PNG with 1-hour auto-deletion.',
   },
   documents: {
@@ -43,7 +43,7 @@ export const CATEGORY_COPY: Record<
     summary: 'Convert Word (DOCX), Excel (XLSX), PowerPoint (PPTX), HTML, and TXT files to PDF, or convert CSV data into XLSX spreadsheets.',
     intro:
       'Convert everyday Office documents, spreadsheets, presentations, and structured text files inside an isolated document workspace with 1-hour automatic file deletion.',
-    seoTitle: 'Document Converters — DOCX, XLSX, PPTX, HTML & TXT to PDF | FileConvert.app',
+    seoTitle: 'Document Converters — DOCX, XLSX, PPTX, HTML & TXT to PDF | Converts.pro',
     seoDescription: 'Convert Word (DOCX), Excel (XLSX), PowerPoint (PPTX), HTML, and TXT to PDF, or convert CSV to XLSX online with 1-hour auto-deletion.',
   },
   ocr: {
@@ -54,7 +54,7 @@ export const CATEGORY_COPY: Record<
     summary: 'Extract editable text from screenshots, photos, and PDFs with copy, .TXT, and .MD export.',
     intro:
       'Turn screenshots, scans, and PDFs into clean editable text. Paste screenshots directly with Ctrl+V, extract embedded PDF text with automatic OCR fallback on scanned pages, and export to .TXT or .MD.',
-    seoTitle: 'OCR & Text Extraction Tools (Image & PDF to Text) | FileConvert.app',
+    seoTitle: 'OCR & Text Extraction Tools (Image & PDF to Text) | Converts.pro',
     seoDescription: 'Extract editable text from images and PDFs online using OCR. Paste screenshots with Ctrl+V and export .TXT or .MD files.',
   },
 };

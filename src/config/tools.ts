@@ -154,7 +154,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'image-resizer', 'images-to-pdf', 'image-to-text'],
     relatedTools: ['png-to-jpg', 'jpg-to-webp', 'image-compressor', 'image-resizer'],
-    seoTitle: 'JPG to PNG Converter — Fast, Private Online Conversion | FileConvert.app',
+    seoTitle: 'JPG to PNG Converter — Fast, Private Online Conversion | Converts.pro',
     seoDescription: 'Convert JPG images to PNG online with automatic orientation normalization, optional EXIF privacy stripping, and 1-hour auto-deletion.',
     howToSteps: [
       {title: 'Select or paste a JPG', description: 'Drop a JPEG file up to 25 MB, choose from disk, or press Ctrl+V to paste an image.'},
@@ -200,7 +200,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'image-resizer', 'images-to-pdf', 'image-to-text'],
     relatedTools: ['jpg-to-png', 'webp-to-jpg', 'image-compressor', 'images-to-pdf'],
-    seoTitle: 'PNG to JPG Converter — Custom Background Fill | FileConvert.app',
+    seoTitle: 'PNG to JPG Converter — Custom Background Fill | Converts.pro',
     seoDescription: 'Convert PNG images to JPG online. Choose white, black, or a custom hex background color for transparent regions with 1-hour retention.',
     howToSteps: [
       {title: 'Upload or paste a PNG', description: 'Drop a PNG file or paste a screenshot directly with Ctrl+V / Cmd+V.'},
@@ -245,7 +245,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'image-resizer', 'images-to-pdf', 'image-to-text'],
     relatedTools: ['jpg-to-webp', 'png-to-jpg', 'jpg-to-png', 'image-resizer'],
-    seoTitle: 'WEBP to JPG Converter — Universal Compatibility | FileConvert.app',
+    seoTitle: 'WEBP to JPG Converter — Universal Compatibility | Converts.pro',
     seoDescription: 'Convert WebP files to standard JPG images online with signature verification, preserved orientation, and automatic 1-hour cleanup.',
     howToSteps: [
       {title: 'Add your WebP image', description: 'Select or drag a .webp image up to 25 MB into the upload workspace.'},
@@ -291,7 +291,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-resizer', 'webp-to-jpg', 'image-to-text'],
     relatedTools: ['webp-to-jpg', 'image-compressor', 'jpg-to-png', 'image-resizer'],
-    seoTitle: 'JPG to WEBP Converter — Smaller Web Images | FileConvert.app',
+    seoTitle: 'JPG to WEBP Converter — Smaller Web Images | Converts.pro',
     seoDescription: 'Convert JPG photos to WebP online with adjustable quality (default 80) and clear before/after byte savings metrics.',
     howToSteps: [
       {title: 'Upload or paste a JPG', description: 'Drop a JPEG file up to 25 MB or paste from clipboard.'},
@@ -337,7 +337,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-resizer', 'images-to-pdf', 'jpg-to-webp', 'png-to-jpg'],
     relatedTools: ['image-resizer', 'jpg-to-webp', 'png-to-jpg', 'images-to-pdf'],
-    seoTitle: 'Online Image Compressor (JPG, PNG, WEBP) | FileConvert.app',
+    seoTitle: 'Online Image Compressor (JPG, PNG, WEBP) | Converts.pro',
     seoDescription: 'Compress JPG, PNG, and WebP images online with quality controls, before/after byte savings comparison, and 1-hour file deletion.',
     howToSteps: [
       {title: 'Drop or paste an image', description: 'Supports JPG, PNG, and WebP up to 25 MB, including direct Ctrl+V clipboard paste.'},
@@ -386,7 +386,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'images-to-pdf', 'jpg-to-webp', 'png-to-jpg'],
     relatedTools: ['image-compressor', 'jpg-to-png', 'png-to-jpg', 'images-to-pdf'],
-    seoTitle: 'Image Resizer — Pixels, Percentages & Fit Modes | FileConvert.app',
+    seoTitle: 'Image Resizer — Pixels, Percentages & Fit Modes | Converts.pro',
     seoDescription: 'Resize JPG, PNG, and WebP images by exact pixels or percentage scale with aspect-ratio locking and metadata privacy controls.',
     howToSteps: [
       {title: 'Select or paste an image', description: 'Upload a JPG, PNG, or WebP file up to 25 MB.'},
@@ -434,7 +434,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['split-pdf', 'pdf-to-text', 'pdf-to-jpg'],
     relatedTools: ['merge-pdf', 'split-pdf', 'pdf-to-jpg', 'image-compressor'],
-    seoTitle: 'Images to PDF — Reorder & Combine Photos into PDF | FileConvert.app',
+    seoTitle: 'Images to PDF — Reorder & Combine Photos into PDF | Converts.pro',
     seoDescription: 'Combine 1 to 20 JPG, PNG, or WebP images into a single PDF. Reorder thumbnails visually and choose A4, US Letter, or Fit to Image.',
     howToSteps: [
       {title: 'Add up to 20 images', description: 'Drop or paste JPG, PNG, or WebP files (up to 50 MB combined batch size).'},
@@ -478,7 +478,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['split-pdf', 'pdf-to-jpg', 'pdf-to-text'],
     relatedTools: ['split-pdf', 'images-to-pdf', 'pdf-to-jpg', 'pdf-to-text'],
-    seoTitle: 'Merge PDF Files Online — Visual Order Control | FileConvert.app',
+    seoTitle: 'Merge PDF Files Online — Visual Order Control | Converts.pro',
     seoDescription: 'Merge 2 to 10 PDF documents into one file. Visually sort PDF order, validate up to 50 combined pages, and auto-delete within 1 hour.',
     howToSteps: [
       {title: 'Select 2 to 10 PDFs', description: 'Upload unencrypted PDF files up to 25 MB each (50 MB combined, 50 pages max).'},
@@ -525,7 +525,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['merge-pdf', 'pdf-to-jpg', 'pdf-to-text'],
     relatedTools: ['merge-pdf', 'pdf-to-jpg', 'images-to-pdf', 'pdf-to-text'],
-    seoTitle: 'Split PDF by Page Ranges or Individual Pages | FileConvert.app',
+    seoTitle: 'Split PDF by Page Ranges or Individual Pages | Converts.pro',
     seoDescription: 'Split a PDF by custom page ranges (e.g. 1-3, 5) or extract individual pages. Download single files or all outputs in a bundled ZIP.',
     howToSteps: [
       {title: 'Upload a PDF file', description: 'Add a PDF document up to 25 MB and 50 pages.'},
@@ -573,7 +573,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'image-resizer', 'image-to-text'],
     relatedTools: ['images-to-pdf', 'split-pdf', 'pdf-to-text', 'image-compressor'],
-    seoTitle: 'PDF to JPG Converter — 150/300 DPI + ZIP Download | FileConvert.app',
+    seoTitle: 'PDF to JPG Converter — 150/300 DPI + ZIP Download | Converts.pro',
     seoDescription: 'Render up to 10 PDF pages as JPG images at Standard 150 DPI or High 300 DPI. Download individual pages or a bundled ZIP archive.',
     howToSteps: [
       {title: 'Select a PDF document', description: 'Upload a PDF up to 25 MB (capped at 10 rendered pages per job).'},
@@ -619,7 +619,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'jpg-to-png'],
     relatedTools: ['pdf-to-text', 'pdf-to-jpg', 'jpg-to-png', 'image-resizer'],
-    seoTitle: 'Image to Text (OCR) — Clipboard Paste & .TXT/.MD Export | FileConvert.app',
+    seoTitle: 'Image to Text (OCR) — Clipboard Paste & .TXT/.MD Export | Converts.pro',
     seoDescription: 'Extract editable text from images or pasted screenshots (Ctrl+V). Copy to clipboard or download .TXT and .MD files with 1-hour auto-deletion.',
     howToSteps: [
       {title: 'Drop or paste a screenshot', description: 'Upload a JPG/PNG/WebP or press Ctrl+V / Cmd+V directly on the page.'},
@@ -665,7 +665,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['split-pdf', 'pdf-to-jpg'],
     relatedTools: ['image-to-text', 'split-pdf', 'pdf-to-jpg', 'merge-pdf'],
-    seoTitle: 'PDF to Text — Native Extraction + Scanned OCR | FileConvert.app',
+    seoTitle: 'PDF to Text — Native Extraction + Scanned OCR | Converts.pro',
     seoDescription: 'Extract embedded text and OCR scanned PDF pages up to 10 pages. Edit output inline, copy to clipboard, or download .TXT and .MD.',
     howToSteps: [
       {title: 'Upload a PDF (max 10 pages)', description: 'Select an unencrypted PDF up to 25 MB and 10 pages.'},
@@ -712,7 +712,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['split-pdf', 'pdf-to-text'],
     relatedTools: ['pdf-to-text', 'image-to-text', 'split-pdf', 'merge-pdf'],
-    seoTitle: 'Searchable PDF (OCR) | FileConvert.app',
+    seoTitle: 'Searchable PDF (OCR) | Converts.pro',
     seoDescription: 'Convert scanned image PDFs into searchable PDF documents with an embedded text layer.',
     howToSteps: [
       {title: 'Upload a scanned PDF', description: 'Select a scanned PDF document up to 10 pages and 25 MB.'},
@@ -755,7 +755,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['webp-to-png', 'image-resizer', 'image-compressor', 'images-to-pdf'],
     relatedTools: ['webp-to-png', 'jpg-to-webp', 'png-to-jpg', 'image-compressor'],
-    seoTitle: 'PNG to WEBP Converter — Preserve Transparency | FileConvert.app',
+    seoTitle: 'PNG to WEBP Converter — Preserve Transparency | Converts.pro',
     seoDescription: 'Convert PNG images to WebP online while preserving alpha transparency, adjusting quality, and stripping EXIF metadata.',
     howToSteps: [
       {title: 'Select or paste a PNG', description: 'Drop a PNG file up to 25 MB or paste from clipboard with Ctrl+V.'},
@@ -798,7 +798,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['png-to-jpg', 'image-compressor', 'image-resizer', 'favicon-generator'],
     relatedTools: ['png-to-webp', 'webp-to-jpg', 'png-to-jpg', 'image-resizer'],
-    seoTitle: 'WEBP to PNG Converter — Lossless & Transparent | FileConvert.app',
+    seoTitle: 'WEBP to PNG Converter — Lossless & Transparent | Converts.pro',
     seoDescription: 'Convert WebP images to standard PNG format online while preserving transparency and stripping private metadata.',
     howToSteps: [
       {title: 'Upload a WebP file', description: 'Drop or select a .webp image up to 25 MB.'},
@@ -842,7 +842,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'image-resizer', 'images-to-pdf'],
     relatedTools: ['jpg-to-png', 'image-compressor', 'image-resizer', 'images-to-pdf'],
-    seoTitle: 'HEIC to JPG Converter — iPhone Photo Conversion | FileConvert.app',
+    seoTitle: 'HEIC to JPG Converter — iPhone Photo Conversion | Converts.pro',
     seoDescription: 'Convert Apple HEIC and HEIF photos to standard JPG images online with GPS metadata stripping and 1-hour auto-deletion.',
     howToSteps: [
       {title: 'Select a HEIC photo', description: 'Upload an iPhone .heic or .heif photo up to 25 MB.'},
@@ -892,7 +892,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-resizer', 'image-compressor', 'watermark-image', 'favicon-generator'],
     relatedTools: ['image-resizer', 'rotate-image', 'flip-image', 'image-compressor'],
-    seoTitle: 'Crop Image Online — Aspect Ratios & Pixel Coordinates | FileConvert.app',
+    seoTitle: 'Crop Image Online — Aspect Ratios & Pixel Coordinates | Converts.pro',
     seoDescription: 'Crop JPG, PNG, and WebP images online by aspect ratio preset (1:1, 16:9, 4:3, 3:2) or custom pixel coordinates.',
     howToSteps: [
       {title: 'Upload or paste an image', description: 'Drop a JPG, PNG, or WebP file or press Ctrl+V.'},
@@ -935,7 +935,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['flip-image', 'crop-image', 'image-compressor', 'images-to-pdf'],
     relatedTools: ['flip-image', 'crop-image', 'image-resizer', 'image-compressor'],
-    seoTitle: 'Rotate Image Online (90°, 180°, 270°) | FileConvert.app',
+    seoTitle: 'Rotate Image Online (90°, 180°, 270°) | Converts.pro',
     seoDescription: 'Rotate JPG, PNG, and WebP photos 90 degrees clockwise, 180 degrees, or 90 degrees counter-clockwise online.',
     howToSteps: [
       {title: 'Select or paste an image', description: 'Add a JPG, PNG, or WebP photo up to 25 MB.'},
@@ -978,7 +978,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['rotate-image', 'crop-image', 'image-compressor'],
     relatedTools: ['rotate-image', 'crop-image', 'image-resizer', 'image-compressor'],
-    seoTitle: 'Flip & Mirror Image Online (Horizontal / Vertical) | FileConvert.app',
+    seoTitle: 'Flip & Mirror Image Online (Horizontal / Vertical) | Converts.pro',
     seoDescription: 'Flip or mirror JPG, PNG, and WebP images horizontally or vertically online with 1-hour automatic cleanup.',
     howToSteps: [
       {title: 'Upload or paste an image', description: 'Select a JPG, PNG, or WebP file up to 25 MB.'},
@@ -1026,7 +1026,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'images-to-pdf', 'image-resizer'],
     relatedTools: ['crop-image', 'image-resizer', 'image-compressor', 'images-to-pdf'],
-    seoTitle: 'Add Text Watermark to Image Online | FileConvert.app',
+    seoTitle: 'Add Text Watermark to Image Online | Converts.pro',
     seoDescription: 'Overlay custom text watermarks onto JPG, PNG, and WebP photos with adjustable opacity and placement.',
     howToSteps: [
       {title: 'Select or paste an image', description: 'Upload a JPG, PNG, or WebP photo up to 25 MB.'},
@@ -1069,7 +1069,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'image-resizer', 'jpg-to-webp'],
     relatedTools: ['image-compressor', 'jpg-to-png', 'png-to-jpg', 'image-resizer'],
-    seoTitle: 'Image EXIF Metadata Viewer & Remover Online | FileConvert.app',
+    seoTitle: 'Image EXIF Metadata Viewer & Remover Online | Converts.pro',
     seoDescription: 'Inspect technical EXIF, resolution, and color profile metadata on JPG, PNG, and WebP files and download a scrubbed copy.',
     howToSteps: [
       {title: 'Drop or paste an image', description: 'Upload a JPG, PNG, or WebP photo up to 25 MB.'},
@@ -1112,7 +1112,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'favicon-generator'],
     relatedTools: ['favicon-generator', 'image-compressor', 'png-to-webp', 'jpg-to-png'],
-    seoTitle: 'Image to Base64 Encoder & Base64 to Image Decoder | FileConvert.app',
+    seoTitle: 'Image to Base64 Encoder & Base64 to Image Decoder | Converts.pro',
     seoDescription: 'Convert images to Base64 Data URI strings for HTML/CSS or decode Base64 text files back into clean PNG/JPG images.',
     howToSteps: [
       {title: 'Upload an image or Base64 .txt', description: 'Select an image (up to 5 MB) to encode, or a .txt file containing Base64 to decode.'},
@@ -1155,7 +1155,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'png-to-webp'],
     relatedTools: ['image-resizer', 'crop-image', 'png-to-webp', 'webp-to-png'],
-    seoTitle: 'Favicon Generator — Convert PNG/JPG to Multi-Size ICO | FileConvert.app',
+    seoTitle: 'Favicon Generator — Convert PNG/JPG to Multi-Size ICO | Converts.pro',
     seoDescription: 'Generate a standard multi-size favicon.ico (16x16, 32x32, 48x48) and web app PNG icons from any image with bundled ZIP download.',
     howToSteps: [
       {title: 'Upload a square logo or image', description: 'Drop a PNG, JPG, or WebP logo (transparent PNG recommended).'},
@@ -1199,7 +1199,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['split-pdf', 'watermark-pdf', 'page-numbers-pdf', 'protect-pdf'],
     relatedTools: ['merge-pdf', 'split-pdf', 'pdf-to-jpg', 'pdf-to-png'],
-    seoTitle: 'Compress PDF Online — Reduce PDF File Size | FileConvert.app',
+    seoTitle: 'Compress PDF Online — Reduce PDF File Size | Converts.pro',
     seoDescription: 'Optimize and compress PDF files up to 25 MB and 50 pages online with transparent before/after byte savings and 1-hour deletion.',
     howToSteps: [
       {title: 'Upload a PDF document', description: 'Select an unencrypted PDF up to 25 MB and 50 pages.'},
@@ -1243,7 +1243,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'png-to-webp', 'image-to-text'],
     relatedTools: ['pdf-to-jpg', 'images-to-pdf', 'split-pdf', 'extract-pdf-images'],
-    seoTitle: 'PDF to PNG Converter — Crisp Lossless Pages + ZIP | FileConvert.app',
+    seoTitle: 'PDF to PNG Converter — Crisp Lossless Pages + ZIP | Converts.pro',
     seoDescription: 'Convert up to 10 PDF pages into crisp lossless PNG images at 150 or 300 DPI with individual and bundled ZIP downloads.',
     howToSteps: [
       {title: 'Upload a PDF file', description: 'Select an unencrypted PDF up to 25 MB (max 10 rendered pages per job).'},
@@ -1287,7 +1287,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['merge-pdf', 'split-pdf', 'compress-pdf', 'page-numbers-pdf'],
     relatedTools: ['organize-pdf', 'delete-pdf-pages', 'split-pdf', 'merge-pdf'],
-    seoTitle: 'Rotate PDF Pages Online (90°, 180°, 270°) | FileConvert.app',
+    seoTitle: 'Rotate PDF Pages Online (90°, 180°, 270°) | Converts.pro',
     seoDescription: 'Permanently rotate all pages or selected page ranges in a PDF by 90, 180, or 270 degrees online.',
     howToSteps: [
       {title: 'Select a PDF document', description: 'Upload an unencrypted PDF up to 25 MB and 50 pages.'},
@@ -1331,7 +1331,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['page-numbers-pdf', 'watermark-pdf', 'compress-pdf'],
     relatedTools: ['delete-pdf-pages', 'rotate-pdf', 'split-pdf', 'merge-pdf'],
-    seoTitle: 'Organize & Reorder PDF Pages Online | FileConvert.app',
+    seoTitle: 'Organize & Reorder PDF Pages Online | Converts.pro',
     seoDescription: 'Rearrange and reorder pages in a PDF document by specifying your exact desired page sequence online.',
     howToSteps: [
       {title: 'Upload your PDF', description: 'Select a PDF document up to 25 MB and 50 pages.'},
@@ -1375,7 +1375,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['page-numbers-pdf', 'compress-pdf', 'watermark-pdf'],
     relatedTools: ['split-pdf', 'organize-pdf', 'rotate-pdf', 'merge-pdf'],
-    seoTitle: 'Delete Pages from PDF Online | FileConvert.app',
+    seoTitle: 'Delete Pages from PDF Online | Converts.pro',
     seoDescription: 'Remove specific pages or page ranges from a PDF file online with zero quality loss and 1-hour automatic cleanup.',
     howToSteps: [
       {title: 'Select a PDF document', description: 'Upload a multi-page PDF up to 25 MB and 50 pages.'},
@@ -1423,7 +1423,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['page-numbers-pdf', 'protect-pdf', 'compress-pdf'],
     relatedTools: ['page-numbers-pdf', 'protect-pdf', 'merge-pdf', 'compress-pdf'],
-    seoTitle: 'Add Text Watermark to PDF Online | FileConvert.app',
+    seoTitle: 'Add Text Watermark to PDF Online | Converts.pro',
     seoDescription: 'Stamp diagonal or corner text watermarks across all PDF pages online with adjustable opacity and placement.',
     howToSteps: [
       {title: 'Upload a PDF file', description: 'Select an unencrypted PDF up to 25 MB and 50 pages.'},
@@ -1467,7 +1467,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['watermark-pdf', 'compress-pdf', 'protect-pdf'],
     relatedTools: ['merge-pdf', 'organize-pdf', 'watermark-pdf', 'compress-pdf'],
-    seoTitle: 'Add Page Numbers to PDF Online | FileConvert.app',
+    seoTitle: 'Add Page Numbers to PDF Online | Converts.pro',
     seoDescription: 'Stamp clean "Page X of Y" page numbers onto the footer or header of your PDF document online.',
     howToSteps: [
       {title: 'Select a PDF document', description: 'Upload a PDF up to 25 MB and 50 pages.'},
@@ -1511,7 +1511,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'png-to-webp', 'image-to-text'],
     relatedTools: ['pdf-to-png', 'pdf-to-jpg', 'image-compressor', 'images-to-pdf'],
-    seoTitle: 'Extract Embedded Images from PDF Online | FileConvert.app',
+    seoTitle: 'Extract Embedded Images from PDF Online | Converts.pro',
     seoDescription: 'Extract embedded photos and graphics from a PDF file as lossless PNG images with a bundled ZIP download.',
     howToSteps: [
       {title: 'Upload a PDF with images', description: 'Select an unencrypted PDF up to 25 MB and 20 pages.'},
@@ -1555,7 +1555,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['unlock-pdf'],
     relatedTools: ['unlock-pdf', 'watermark-pdf', 'merge-pdf', 'compress-pdf'],
-    seoTitle: 'Password Protect PDF Online (AES-256 Encryption) | FileConvert.app',
+    seoTitle: 'Password Protect PDF Online (AES-256 Encryption) | Converts.pro',
     seoDescription: 'Encrypt and password-protect your PDF file online using standard 256-bit AES encryption and 1-hour automatic file deletion.',
     howToSteps: [
       {title: 'Select an unencrypted PDF', description: 'Upload a PDF document up to 25 MB and 50 pages.'},
@@ -1599,7 +1599,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['compress-pdf', 'split-pdf', 'pdf-to-text', 'pdf-to-jpg'],
     relatedTools: ['protect-pdf', 'split-pdf', 'merge-pdf', 'pdf-to-text'],
-    seoTitle: 'Unlock PDF Online (With Authorized Password) | FileConvert.app',
+    seoTitle: 'Unlock PDF Online (With Authorized Password) | Converts.pro',
     seoDescription: 'Decrypt and remove password requirements from a PDF document you own by providing the authorized password.',
     howToSteps: [
       {title: 'Upload your encrypted PDF', description: 'Select the password-protected PDF file up to 25 MB.'},
@@ -1646,7 +1646,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['compress-pdf', 'merge-pdf', 'split-pdf', 'watermark-pdf', 'protect-pdf'],
     relatedTools: ['xlsx-to-pdf', 'pptx-to-pdf', 'txt-to-pdf', 'merge-pdf'],
-    seoTitle: 'DOCX to PDF Converter — Word to PDF Online | FileConvert.app',
+    seoTitle: 'DOCX to PDF Converter — Word to PDF Online | Converts.pro',
     seoDescription: 'Convert Word (.DOCX) documents to PDF online with isolated headless processing and automatic 1-hour file deletion.',
     howToSteps: [
       {title: 'Upload a Word .DOCX file', description: 'Select a .docx document up to 25 MB.'},
@@ -1693,7 +1693,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['compress-pdf', 'watermark-pdf', 'page-numbers-pdf', 'protect-pdf'],
     relatedTools: ['csv-to-xlsx', 'docx-to-pdf', 'pptx-to-pdf', 'merge-pdf'],
-    seoTitle: 'XLSX to PDF Converter — Excel Spreadsheet to PDF | FileConvert.app',
+    seoTitle: 'XLSX to PDF Converter — Excel Spreadsheet to PDF | Converts.pro',
     seoDescription: 'Convert Excel (.XLSX) spreadsheets into clean PDF documents online with 1-hour automatic cleanup.',
     howToSteps: [
       {title: 'Select an Excel .XLSX file', description: 'Upload an .xlsx workbook up to 25 MB.'},
@@ -1740,7 +1740,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['compress-pdf', 'pdf-to-jpg', 'watermark-pdf', 'protect-pdf'],
     relatedTools: ['docx-to-pdf', 'xlsx-to-pdf', 'pdf-to-jpg', 'compress-pdf'],
-    seoTitle: 'PPTX to PDF Converter — PowerPoint Slides to PDF | FileConvert.app',
+    seoTitle: 'PPTX to PDF Converter — PowerPoint Slides to PDF | Converts.pro',
     seoDescription: 'Convert PowerPoint (.PPTX) presentations to PDF online with isolated rendering and 1-hour file deletion.',
     howToSteps: [
       {title: 'Upload a .PPTX presentation', description: 'Select a PowerPoint deck up to 25 MB.'},
@@ -1783,7 +1783,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['compress-pdf', 'watermark-pdf', 'page-numbers-pdf'],
     relatedTools: ['txt-to-pdf', 'docx-to-pdf', 'pdf-to-text', 'merge-pdf'],
-    seoTitle: 'HTML to PDF Converter — Offline Safe Rendering | FileConvert.app',
+    seoTitle: 'HTML to PDF Converter — Offline Safe Rendering | Converts.pro',
     seoDescription: 'Convert static HTML files (.html, .htm) into PDF documents inside a sandboxed offline worker with 1-hour retention.',
     howToSteps: [
       {title: 'Upload an .HTML file', description: 'Select a static .html or .htm file up to 10 MB.'},
@@ -1826,7 +1826,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['page-numbers-pdf', 'watermark-pdf', 'protect-pdf', 'merge-pdf'],
     relatedTools: ['pdf-to-text', 'docx-to-pdf', 'html-to-pdf', 'page-numbers-pdf'],
-    seoTitle: 'TXT to PDF Converter — Plain Text to Paginated PDF | FileConvert.app',
+    seoTitle: 'TXT to PDF Converter — Plain Text to Paginated PDF | Converts.pro',
     seoDescription: 'Convert plain text (.TXT) files into clean paginated A4 or US Letter PDF documents online.',
     howToSteps: [
       {title: 'Select a .TXT file', description: 'Upload a UTF-8 plain text file up to 10 MB.'},
@@ -1869,7 +1869,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['xlsx-to-pdf'],
     relatedTools: ['xlsx-to-pdf', 'docx-to-pdf', 'txt-to-pdf', 'pdf-to-text'],
-    seoTitle: 'CSV to XLSX Converter — Convert CSV to Excel Online | FileConvert.app',
+    seoTitle: 'CSV to XLSX Converter — Convert CSV to Excel Online | Converts.pro',
     seoDescription: 'Convert CSV files into native Microsoft Excel (.XLSX) spreadsheets online with quoted-field support and 1-hour auto-deletion.',
     howToSteps: [
       {title: 'Upload a .CSV file', description: 'Select a comma-separated values (.csv) file up to 15 MB.'},
@@ -1912,7 +1912,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['docx-to-pdf'],
     relatedTools: ['image-to-text', 'pdf-to-text', 'docx-to-pdf', 'searchable-pdf'],
-    seoTitle: 'Image to Word Converter (OCR JPG/PNG to DOCX) | FileConvert.app',
+    seoTitle: 'Image to Word Converter (OCR JPG/PNG to DOCX) | Converts.pro',
     seoDescription: 'Convert images and pasted screenshots (Ctrl+V) into editable Microsoft Word (.DOCX) documents with English and Arabic OCR.',
     howToSteps: [
       {title: 'Upload or paste an image', description: 'Drop a JPG, PNG, or WebP file or press Ctrl+V to paste a screenshot.'},
@@ -1955,7 +1955,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'image-resizer', 'images-to-pdf'],
     relatedTools: ['avif-to-png', 'image-to-avif', 'webp-to-jpg', 'image-compressor'],
-    seoTitle: 'AVIF to JPG Converter — Universal Image Compatibility | FileConvert.app',
+    seoTitle: 'AVIF to JPG Converter — Universal Image Compatibility | Converts.pro',
     seoDescription: 'Convert AVIF images to standard JPG format online with automatic orientation normalization and 1-hour file deletion.',
     howToSteps: [
       {title: 'Upload an AVIF file', description: 'Select or drop an .avif image up to 25 MB.'},
@@ -1998,7 +1998,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'image-resizer', 'favicon-generator'],
     relatedTools: ['avif-to-jpg', 'image-to-avif', 'webp-to-png', 'png-to-jpg'],
-    seoTitle: 'AVIF to PNG Converter — Lossless & Transparent | FileConvert.app',
+    seoTitle: 'AVIF to PNG Converter — Lossless & Transparent | Converts.pro',
     seoDescription: 'Convert AVIF images to lossless PNG format online while preserving transparency and stripping private EXIF metadata.',
     howToSteps: [
       {title: 'Select an AVIF image', description: 'Drop an .avif file up to 25 MB into the workspace.'},
@@ -2041,7 +2041,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['avif-to-jpg', 'avif-to-png'],
     relatedTools: ['avif-to-jpg', 'avif-to-png', 'jpg-to-webp', 'image-compressor'],
-    seoTitle: 'JPG & PNG to AVIF Converter — Next-Gen Web Compression | FileConvert.app',
+    seoTitle: 'JPG & PNG to AVIF Converter — Next-Gen Web Compression | Converts.pro',
     seoDescription: 'Convert JPG, PNG, and WebP images to next-generation AVIF format online with adjustable quality and byte-savings metrics.',
     howToSteps: [
       {title: 'Drop or paste an image', description: 'Select a JPG, PNG, or WebP file up to 25 MB or press Ctrl+V.'},
@@ -2084,7 +2084,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['png-to-webp', 'favicon-generator', 'image-compressor'],
     relatedTools: ['svg-to-jpg', 'favicon-generator', 'png-to-webp', 'image-resizer'],
-    seoTitle: 'SVG to PNG Converter — Custom Pixel Width & Transparency | FileConvert.app',
+    seoTitle: 'SVG to PNG Converter — Custom Pixel Width & Transparency | Converts.pro',
     seoDescription: 'Convert vector SVG files into high-resolution transparent PNG images online with custom pixel width and safe SVG sanitization.',
     howToSteps: [
       {title: 'Select an SVG vector file', description: 'Upload a standalone .svg file up to 10 MB.'},
@@ -2127,7 +2127,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'jpg-to-webp', 'images-to-pdf'],
     relatedTools: ['svg-to-png', 'png-to-jpg', 'image-resizer', 'image-compressor'],
-    seoTitle: 'SVG to JPG Converter — Vector to JPEG Online | FileConvert.app',
+    seoTitle: 'SVG to JPG Converter — Vector to JPEG Online | Converts.pro',
     seoDescription: 'Convert SVG vector graphics into standard JPG images with custom pixel width and background color fill.',
     howToSteps: [
       {title: 'Upload an SVG file', description: 'Select a standalone .svg graphic up to 10 MB.'},
@@ -2171,7 +2171,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'images-to-pdf', 'image-to-text'],
     relatedTools: ['tiff-to-png', 'tiff-to-pdf', 'image-compressor', 'image-to-text'],
-    seoTitle: 'TIFF to JPG Converter — Single & Multi-Page Scans | FileConvert.app',
+    seoTitle: 'TIFF to JPG Converter — Single & Multi-Page Scans | Converts.pro',
     seoDescription: 'Convert .TIF and .TIFF images into standard JPG files online. Convert the first page or extract up to 10 pages with ZIP download.',
     howToSteps: [
       {title: 'Upload a .TIF or .TIFF file', description: 'Select a scanner or photo TIFF file up to 25 MB.'},
@@ -2215,7 +2215,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['png-to-webp', 'image-compressor', 'image-to-text'],
     relatedTools: ['tiff-to-jpg', 'tiff-to-pdf', 'png-to-jpg', 'image-compressor'],
-    seoTitle: 'TIFF to PNG Converter — Lossless Archival Conversion | FileConvert.app',
+    seoTitle: 'TIFF to PNG Converter — Lossless Archival Conversion | Converts.pro',
     seoDescription: 'Convert .TIF and .TIFF scans into lossless PNG images online with first-page or multi-page extraction.',
     howToSteps: [
       {title: 'Select a TIFF image', description: 'Upload a .tif or .tiff file up to 25 MB.'},
@@ -2259,7 +2259,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['pdf-to-text', 'compress-pdf', 'watermark-pdf'],
     relatedTools: ['tiff-to-jpg', 'images-to-pdf', 'pdf-to-text', 'compress-pdf'],
-    seoTitle: 'TIFF to PDF Converter — Multi-Page Scan to PDF | FileConvert.app',
+    seoTitle: 'TIFF to PDF Converter — Multi-Page Scan to PDF | Converts.pro',
     seoDescription: 'Convert single or multi-page TIFF documents into a standard PDF file online with A4, US Letter, or Fit-to-Image layout.',
     howToSteps: [
       {title: 'Upload a TIFF scan', description: 'Select a .tif or .tiff document up to 25 MB and 10 frames.'},
@@ -2303,7 +2303,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-compressor', 'image-resizer', 'images-to-pdf'],
     relatedTools: ['heic-to-jpg', 'jpg-to-png', 'image-resizer', 'images-to-pdf'],
-    seoTitle: 'HEIC to PNG Converter — Lossless iPhone Photo Conversion | FileConvert.app',
+    seoTitle: 'HEIC to PNG Converter — Lossless iPhone Photo Conversion | Converts.pro',
     seoDescription: 'Convert Apple HEIC and HEIF images to lossless PNG format online with GPS metadata removal.',
     howToSteps: [
       {title: 'Select a HEIC photo', description: 'Upload an iPhone .heic or .heif image up to 25 MB.'},
@@ -2347,7 +2347,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-to-text', 'image-to-docx', 'images-to-pdf', 'image-compressor'],
     relatedTools: ['invert-image', 'image-to-text', 'image-compressor', 'crop-image'],
-    seoTitle: 'Convert Image to Grayscale or Black & White Online | FileConvert.app',
+    seoTitle: 'Convert Image to Grayscale or Black & White Online | Converts.pro',
     seoDescription: 'Convert color JPG, PNG, and WebP photos to grayscale or high-contrast black-and-white threshold online (Cloud or Local Browser Mode).',
     howToSteps: [
       {title: 'Drop or paste an image', description: 'Upload a JPG, PNG, or WebP photo or press Ctrl+V.'},
@@ -2391,7 +2391,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['image-grayscale', 'image-to-text', 'images-to-pdf'],
     relatedTools: ['image-grayscale', 'crop-image', 'rotate-image', 'image-to-text'],
-    seoTitle: 'Invert Image Colors Online (Photo Negative & Dark-Mode Flip) | FileConvert.app',
+    seoTitle: 'Invert Image Colors Online (Photo Negative & Dark-Mode Flip) | Converts.pro',
     seoDescription: 'Invert colors on JPG, PNG, and WebP images online while preserving alpha transparency. Supports Local Browser Zero-Upload mode.',
     howToSteps: [
       {title: 'Upload or paste an image', description: 'Drop a JPG, PNG, or WebP file or paste a dark-mode screenshot with Ctrl+V.'},
@@ -2438,7 +2438,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['csv-to-json', 'csv-to-xlsx'],
     relatedTools: ['csv-to-xlsx', 'csv-to-json', 'json-to-csv', 'xlsx-to-pdf'],
-    seoTitle: 'XLSX to CSV Converter — Export Excel Sheet to CSV | FileConvert.app',
+    seoTitle: 'XLSX to CSV Converter — Export Excel Sheet to CSV | Converts.pro',
     seoDescription: 'Convert Microsoft Excel (.XLSX) spreadsheets into clean RFC 4180 .CSV files online with inline preview and 1-hour deletion.',
     howToSteps: [
       {title: 'Upload an .XLSX workbook', description: 'Select an Excel .xlsx file up to 15 MB.'},
@@ -2481,7 +2481,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['csv-to-xlsx', 'csv-to-json'],
     relatedTools: ['csv-to-json', 'csv-to-xlsx', 'xlsx-to-csv', 'txt-to-pdf'],
-    seoTitle: 'JSON to CSV Converter — Tabular JSON to Spreadsheet | FileConvert.app',
+    seoTitle: 'JSON to CSV Converter — Tabular JSON to Spreadsheet | Converts.pro',
     seoDescription: 'Convert JSON arrays or objects into RFC 4180 .CSV tables online with inline preview and direct chaining to Excel (.XLSX).',
     howToSteps: [
       {title: 'Upload a .JSON file', description: 'Select a .json file containing an array of objects (up to 10 MB / 20,000 rows).'},
@@ -2524,7 +2524,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['json-to-csv'],
     relatedTools: ['json-to-csv', 'csv-to-xlsx', 'xlsx-to-csv', 'txt-to-pdf'],
-    seoTitle: 'CSV to JSON Converter — RFC 4180 CSV Parser Online | FileConvert.app',
+    seoTitle: 'CSV to JSON Converter — RFC 4180 CSV Parser Online | Converts.pro',
     seoDescription: 'Convert CSV spreadsheets into formatted JSON arrays of objects online with header-row detection and inline preview.',
     howToSteps: [
       {title: 'Upload a .CSV file', description: 'Select a comma-separated values (.csv) file up to 10 MB.'},
@@ -2567,7 +2567,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['html-to-pdf'],
     relatedTools: ['html-to-pdf', 'txt-to-pdf', 'docx-to-pdf', 'pdf-to-text'],
-    seoTitle: 'Markdown to HTML Converter — Clean Semantic HTML | FileConvert.app',
+    seoTitle: 'Markdown to HTML Converter — Clean Semantic HTML | Converts.pro',
     seoDescription: 'Convert Markdown (.md) files into sanitized semantic HTML documents online with inline preview and chaining to HTML to PDF.',
     howToSteps: [
       {title: 'Upload a .MD file', description: 'Select a Markdown (.md or .txt) file up to 5 MB.'},
@@ -2616,7 +2616,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['flatten-pdf', 'protect-pdf', 'compress-pdf'],
     relatedTools: ['flatten-pdf', 'protect-pdf', 'watermark-pdf', 'merge-pdf'],
-    seoTitle: 'Add Visual Signature to PDF Online | FileConvert.app',
+    seoTitle: 'Add Visual Signature to PDF Online | Converts.pro',
     seoDescription: 'Place a typed or drawn visual signature stamp onto a PDF page online with 1-hour automatic file deletion.',
     howToSteps: [
       {title: 'Upload a PDF document', description: 'Select an unencrypted PDF up to 25 MB and 50 pages.'},
@@ -2660,7 +2660,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['protect-pdf', 'compress-pdf', 'watermark-pdf'],
     relatedTools: ['add-signature-pdf', 'protect-pdf', 'privacy-scrub', 'compress-pdf'],
-    seoTitle: 'Flatten PDF Form Fields Online | FileConvert.app',
+    seoTitle: 'Flatten PDF Form Fields Online | Converts.pro',
     seoDescription: 'Lock and flatten interactive AcroForm fields in a PDF document online and view a report of flattened fields.',
     howToSteps: [
       {title: 'Select a fillable PDF form', description: 'Upload an unencrypted PDF up to 25 MB and 50 pages.'},
@@ -2704,7 +2704,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['compress-pdf', 'page-numbers-pdf'],
     relatedTools: ['compress-pdf', 'image-grayscale', 'split-pdf', 'pdf-to-jpg'],
-    seoTitle: 'Convert PDF to Grayscale (Black and White) Online | FileConvert.app',
+    seoTitle: 'Convert PDF to Grayscale (Black and White) Online | Converts.pro',
     seoDescription: 'Convert color PDF pages up to 10 pages into grayscale black-and-white documents online.',
     howToSteps: [
       {title: 'Upload a color PDF', description: 'Select an unencrypted PDF up to 25 MB and 10 pages.'},
@@ -2753,7 +2753,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['page-numbers-pdf', 'compress-pdf'],
     relatedTools: ['rotate-pdf', 'organize-pdf', 'delete-pdf-pages', 'split-pdf'],
-    seoTitle: 'Crop PDF Margins Online — Trim PDF Whitespace | FileConvert.app',
+    seoTitle: 'Crop PDF Margins Online — Trim PDF Whitespace | Converts.pro',
     seoDescription: 'Trim top, bottom, left, and right margins across all pages of a PDF document online without rasterizing text.',
     howToSteps: [
       {title: 'Select a PDF document', description: 'Upload an unencrypted PDF up to 25 MB and 50 pages.'},
@@ -2797,7 +2797,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['pdf-to-text', 'compress-pdf', 'split-pdf'],
     relatedTools: ['compress-pdf', 'flatten-pdf', 'split-pdf', 'pdf-to-text'],
-    seoTitle: 'Repair Damaged PDF Online (Best-Effort Cross-Reference Recovery) | FileConvert.app',
+    seoTitle: 'Repair Damaged PDF Online (Best-Effort Cross-Reference Recovery) | Converts.pro',
     seoDescription: 'Attempt best-effort structural recovery of damaged PDF cross-reference tables and object streams online.',
     howToSteps: [
       {title: 'Upload a damaged PDF', description: 'Select a PDF file up to 25 MB that shows viewer errors.'},
@@ -2854,7 +2854,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['extract-zip'],
     relatedTools: ['extract-zip', 'merge-pdf', 'images-to-pdf', 'compress-pdf'],
-    seoTitle: 'Create ZIP File Online — Bundle Multiple Files into ZIP | FileConvert.app',
+    seoTitle: 'Create ZIP File Online — Bundle Multiple Files into ZIP | Converts.pro',
     seoDescription: 'Combine up to 20 images, PDFs, or documents into a clean compressed .ZIP archive online with 1-hour auto-deletion.',
     howToSteps: [
       {title: 'Select 1 to 20 files', description: 'Drop images, PDFs, spreadsheets, or text files (up to 50 MB total).'},
@@ -2897,7 +2897,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: [],
     relatedTools: ['create-zip', 'split-pdf', 'extract-pdf-images', 'csv-to-xlsx'],
-    seoTitle: 'Extract ZIP Files Online (Safe Unzip & File Inspector) | FileConvert.app',
+    seoTitle: 'Extract ZIP Files Online (Safe Unzip & File Inspector) | Converts.pro',
     seoDescription: 'Unzip and inspect .ZIP archives online up to 25 MB and 50 entries with individual file downloads and path-traversal protection.',
     howToSteps: [
       {title: 'Upload a .ZIP archive', description: 'Select a .zip file up to 25 MB (max 50 entries and 50 MB expanded size).'},
@@ -2940,7 +2940,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['image-compressor', 'compress-pdf', 'protect-pdf'],
     relatedTools: ['image-metadata', 'flatten-pdf', 'protect-pdf', 'image-compressor'],
-    seoTitle: 'Privacy Scrub — Strip & Verify Image EXIF/GPS & PDF Metadata | FileConvert.app',
+    seoTitle: 'Privacy Scrub — Strip & Verify Image EXIF/GPS & PDF Metadata | Converts.pro',
     seoDescription: 'Remove private EXIF, GPS, XMP, and PDF document metadata online and receive a post-scrub re-inspection verification report.',
     howToSteps: [
       {title: 'Upload an Image or PDF', description: 'Select a JPG, PNG, WebP, or PDF file up to 25 MB.'},
@@ -2984,7 +2984,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['docx-to-pdf'],
     relatedTools: ['docx-to-pdf', 'pdf-to-text', 'image-to-docx', 'pdf-table-extractor'],
-    seoTitle: 'PDF to Word Converter (PDF to Editable DOCX) | FileConvert.app',
+    seoTitle: 'PDF to Word Converter (PDF to Editable DOCX) | Converts.pro',
     seoDescription: 'Reconstruct editable Microsoft Word (.DOCX) documents from digital and scanned PDFs online with English and Arabic OCR support.',
     howToSteps: [
       {title: 'Upload a PDF (max 10 pages)', description: 'Select an unencrypted PDF up to 25 MB and 10 pages.'},
@@ -3028,7 +3028,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: true,
     chainableToolIds: ['xlsx-to-pdf', 'csv-to-json'],
     relatedTools: ['pdf-to-docx', 'csv-to-xlsx', 'xlsx-to-csv', 'pdf-to-text'],
-    seoTitle: 'PDF Table Extractor — Convert PDF Tables to Excel & CSV | FileConvert.app',
+    seoTitle: 'PDF Table Extractor — Convert PDF Tables to Excel & CSV | Converts.pro',
     seoDescription: 'Extract tabular data from PDF pages into Microsoft Excel (.XLSX) and .CSV files online with inline CSV preview.',
     howToSteps: [
       {title: 'Select a digital PDF with tables', description: 'Upload an unencrypted text-based PDF up to 25 MB and 10 pages.'},
@@ -3071,7 +3071,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['xlsx-to-pdf', 'xlsx-to-csv'],
     relatedTools: ['json-to-csv', 'csv-to-xlsx', 'xlsx-to-csv', 'csv-to-json'],
-    seoTitle: 'JSON to Excel Converter (JSON to XLSX Online) | FileConvert.app',
+    seoTitle: 'JSON to Excel Converter (JSON to XLSX Online) | Converts.pro',
     seoDescription: 'Convert JSON arrays of records into native Microsoft Excel (.XLSX) spreadsheets online with 1-hour auto-deletion.',
     howToSteps: [
       {title: 'Upload a .JSON file', description: 'Select a .json dataset up to 10 MB (up to 20,000 rows).'},
@@ -3114,7 +3114,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['page-numbers-pdf', 'watermark-pdf', 'protect-pdf'],
     relatedTools: ['markdown-to-html', 'txt-to-pdf', 'html-to-pdf', 'docx-to-pdf'],
-    seoTitle: 'Markdown to PDF Converter — .MD to Paginated PDF | FileConvert.app',
+    seoTitle: 'Markdown to PDF Converter — .MD to Paginated PDF | Converts.pro',
     seoDescription: 'Convert Markdown (.md) files into clean paginated A4 or US Letter PDF documents online with 1-hour automatic cleanup.',
     howToSteps: [
       {title: 'Select a .MD file', description: 'Upload a Markdown (.md or .txt) file up to 10 MB.'},
@@ -3157,7 +3157,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['page-numbers-pdf', 'compress-pdf', 'watermark-pdf'],
     relatedTools: ['epub-to-txt', 'txt-to-pdf', 'markdown-to-pdf', 'docx-to-pdf'],
-    seoTitle: 'EPUB to PDF Converter — Convert DRM-Free Ebooks to PDF | FileConvert.app',
+    seoTitle: 'EPUB to PDF Converter — Convert DRM-Free Ebooks to PDF | Converts.pro',
     seoDescription: 'Convert DRM-free .EPUB e-books into paginated A4 or US Letter PDF files online with chapter preview and 1-hour deletion.',
     howToSteps: [
       {title: 'Upload a DRM-free .EPUB file', description: 'Select an unencrypted .epub e-book up to 25 MB.'},
@@ -3200,7 +3200,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: ['txt-to-pdf'],
     relatedTools: ['epub-to-pdf', 'pdf-to-text', 'txt-to-pdf', 'markdown-to-pdf'],
-    seoTitle: 'EPUB to TXT Converter — Extract Plain Text from EPUB | FileConvert.app',
+    seoTitle: 'EPUB to TXT Converter — Extract Plain Text from EPUB | Converts.pro',
     seoDescription: 'Extract readable chapter text from DRM-free .EPUB e-books into UTF-8 .TXT and .MD files online.',
     howToSteps: [
       {title: 'Select a DRM-free .EPUB', description: 'Upload an unencrypted .epub book up to 25 MB.'},
@@ -3243,7 +3243,7 @@ export const TOOL_CATALOG: ToolConfig[] = [
     popular: false,
     chainableToolIds: [],
     relatedTools: ['extract-zip', 'create-zip', 'json-to-csv', 'csv-to-xlsx'],
-    seoTitle: 'Extract TAR.GZ & TGZ Files Online (Safe Archive Unpacker) | FileConvert.app',
+    seoTitle: 'Extract TAR.GZ & TGZ Files Online (Safe Archive Unpacker) | Converts.pro',
     seoDescription: 'Unpack and inspect .TAR, .TAR.GZ, and .TGZ archives online up to 25 MB and 50 files with individual downloads and ZIP bundling.',
     howToSteps: [
       {title: 'Upload a .TAR.GZ or .TGZ file', description: 'Select a tarball archive up to 25 MB (max 50 files and 50 MB expanded).'},
