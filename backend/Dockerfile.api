@@ -1,4 +1,4 @@
-FROM node:20-alpine AS builder
+FROM node:20-bookworm-slim AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
@@ -8,15 +8,18 @@ COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build
 
-FROM node:20-alpine AS runner
+FROM node:20-bookworm-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
 ENV PORT=4080
 ENV HOST=0.0.0.0
+ENV JOB_TEMP_DIR=/tmp/fileconvert-jobs
 
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 fastify
+RUN groupadd --system --gid 1001 nodejs && \
+    useradd --system --uid 1001 --gid nodejs fastify && \
+    mkdir -p /tmp/fileconvert-jobs && \
+    chown -R fastify:nodejs /tmp/fileconvert-jobs
 
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev && npm cache clean --force

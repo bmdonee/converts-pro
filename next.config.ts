@@ -27,15 +27,6 @@ const nextConfig: NextConfig = {
   },
   output: 'standalone',
   transpilePackages: ['motion'],
-  async rewrites() {
-    const backendOrigin = process.env.BACKEND_INTERNAL_URL || 'http://127.0.0.1:4080';
-    return [
-      {
-        source: '/api/:path*',
-        destination: `${backendOrigin}/:path*`,
-      },
-    ];
-  },
   async headers() {
     return [
       {
