@@ -36,8 +36,9 @@ RUN apt-get update && \
 
 RUN groupadd --system --gid 1001 workergrp && \
     useradd --system --uid 1001 --gid workergrp workerusr && \
-    mkdir -p /tmp/fileconvert-jobs && \
-    chown -R workerusr:workergrp /tmp/fileconvert-jobs
+    mkdir -p /tmp/fileconvert-jobs/local-r2-bucket /tmp/fileconvert-jobs/jobs && \
+    chown -R workerusr:workergrp /tmp/fileconvert-jobs && \
+    chmod -R 1777 /tmp/fileconvert-jobs
 
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev && npm cache clean --force

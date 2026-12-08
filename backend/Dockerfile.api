@@ -18,8 +18,9 @@ ENV JOB_TEMP_DIR=/tmp/fileconvert-jobs
 
 RUN groupadd --system --gid 1001 nodejs && \
     useradd --system --uid 1001 --gid nodejs fastify && \
-    mkdir -p /tmp/fileconvert-jobs && \
-    chown -R fastify:nodejs /tmp/fileconvert-jobs
+    mkdir -p /tmp/fileconvert-jobs/local-r2-bucket /tmp/fileconvert-jobs/jobs && \
+    chown -R fastify:nodejs /tmp/fileconvert-jobs && \
+    chmod -R 1777 /tmp/fileconvert-jobs
 
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev && npm cache clean --force
