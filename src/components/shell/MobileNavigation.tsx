@@ -136,10 +136,10 @@ export function MobileNavigation({open, onClose}: MobileNavigationProps) {
           ) : (
             <div className="flex gap-2">
               <Link href="/login" onClick={onClose} className="key key-quiet flex-1">
-                Sign in (demo)
+                Sign in
               </Link>
-              <Link href="/app" onClick={onClose} className="key key-primary flex-1">
-                Usage
+              <Link href="/register" onClick={onClose} className="key key-primary flex-1">
+                Create account
               </Link>
             </div>
           )}

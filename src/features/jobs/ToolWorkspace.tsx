@@ -91,13 +91,15 @@ export function ToolWorkspace({
 
   const [progressStage, setProgressStage] = useState('Uploading');
   const [progressPercent, setProgressPercent] = useState<number | null>(null);
-  const [executionMode, setExecutionMode] = useState<ExecutionModeChoice>('server');
+  const supportsLocal = doesToolSupportLocalMode(tool) && !chainedOutputId;
+  const [executionMode, setExecutionMode] = useState<ExecutionModeChoice>(() =>
+    doesToolSupportLocalMode(tool) && !initialSourceOutputId ? 'browser' : 'server',
+  );
   const [localOutputBlobs, setLocalOutputBlobs] = useState<Map<string, {blob: Blob; filename: string}>>(
     () => new Map(),
   );
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
   const [completedJob, setCompletedJob] = useState<JobStatusResponse | null>(null);
-  const supportsLocal = doesToolSupportLocalMode(tool) && !chainedOutputId;
   const [errorInfo, setErrorInfo] = useState<{code?: string; title: string; message: string} | null>(null);
 
   const addMoreInputRef = useRef<HTMLInputElement | null>(null);
