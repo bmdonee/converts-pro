@@ -5,10 +5,12 @@ import {AppError} from '../api/errors.js';
 import {createZipArchive} from './pdfEngine.js';
 import {
   clampNumber,
+  DEFAULT_WORKER_LIMITS,
   stripExtension,
   type EngineExecutionResult,
   type GeneratedOutputArtifact,
   type WorkerInputFile,
+  type WorkerPlanLimits,
 } from './types.js';
 
 function escapeXml(unsafe: string): string {
@@ -76,8 +78,9 @@ export async function runImageEngine(params: {
   inputs: WorkerInputFile[];
   settings: Record<string, unknown>;
   workDir: string;
+  limits?: WorkerPlanLimits;
 }): Promise<EngineExecutionResult> {
-  const {toolId, inputs, settings, workDir} = params;
+  const {toolId, inputs, settings, workDir, limits = DEFAULT_WORKER_LIMITS} = params;
   const input = inputs[0];
   if (!input) {
     throw new AppError('UNSUPPORTED_FORMAT', 'No input image provided.', 400);
@@ -620,7 +623,7 @@ export async function runImageEngine(params: {
     case 'tiff-to-png': {
       const isPng = toolId === 'tiff-to-png';
       const meta = await createSafeSharp(input.localPath).metadata();
-      const totalPages = Math.min(10, Math.max(1, meta.pages || 1));
+      const totalPages = Math.min(limits.ocrMaxPages, Math.max(1, meta.pages || 1));
       const mode = String(settings.tiffPageMode || (isPng ? 'FIRST' : 'ALL')).toUpperCase();
       const pagesToExtract = mode === 'FIRST' ? 1 : totalPages;
       const quality = clampNumber(settings.quality, 10, 100, 90);

@@ -6,10 +6,12 @@ import archiver from 'archiver';
 import {PDFDocument, rgb, StandardFonts} from 'pdf-lib';
 import {AppError} from '../api/errors.js';
 import {
+  DEFAULT_WORKER_LIMITS,
   safeExecFile,
   stripExtension,
   type EngineExecutionResult,
   type WorkerInputFile,
+  type WorkerPlanLimits,
 } from './types.js';
 
 function escapeXml(str: string): string {
@@ -268,8 +270,9 @@ export async function runDocumentEngine(params: {
   inputs: WorkerInputFile[];
   settings: Record<string, unknown>;
   workDir: string;
+  limits?: WorkerPlanLimits;
 }): Promise<EngineExecutionResult> {
-  const {toolId, inputs, settings, workDir} = params;
+  const {toolId, inputs, settings, workDir, limits = DEFAULT_WORKER_LIMITS} = params;
   const input = inputs[0];
   if (!input) {
     throw new AppError('UNSUPPORTED_FORMAT', 'No input document provided.', 400);
@@ -419,7 +422,15 @@ export async function runDocumentEngine(params: {
     let pageCount = 1;
     try {
       const pdfDoc = await PDFDocument.load(pdfBytes, {ignoreEncryption: false});
-      pageCount = Math.min(10, Math.max(1, pdfDoc.getPageCount()));
+      const rawPages = pdfDoc.getPageCount();
+      if (rawPages > limits.ocrMaxPages) {
+        throw new AppError(
+          'UNSUPPORTED_FORMAT',
+          `PDF has ${rawPages} pages, exceeding the ${limits.ocrMaxPages}-page limit for your ${limits.planId} plan.`,
+          400,
+        );
+      }
+      pageCount = Math.max(1, rawPages);
     } catch {
       throw new AppError('UNSUPPORTED_FORMAT', 'Encrypted or unreadable PDF cannot be parsed for tables.', 400);
     }

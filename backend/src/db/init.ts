@@ -417,7 +417,7 @@ export async function initializeDatabaseAndSeed(): Promise<void> {
       });
   }
 
-  // Seed centralized plan_configs (Single source of truth for pricing, usage units, file sizes & concurrency)
+  // Seed centralized plan_configs (Single source of truth for pricing, usage units, file sizes, page caps & concurrency)
   const MB = 1024 * 1024;
   await db
     .insert(planConfigs)
@@ -434,8 +434,8 @@ export async function initializeDatabaseAndSeed(): Promise<void> {
         maxFileBytes: 25 * MB,
         maxBatchTotalBytes: 50 * MB,
         maxFilesPerJob: 20,
-        maxPdfPages: 50,
-        ocrMaxPages: 10,
+        maxPdfPages: 75,
+        ocrMaxPages: 15,
         concurrencyLimit: 1,
         priority: 1,
         checkoutEnabled: true,
@@ -451,9 +451,9 @@ export async function initializeDatabaseAndSeed(): Promise<void> {
         dailyUnitsLimit: 75,
         maxFileBytes: 50 * MB,
         maxBatchTotalBytes: 100 * MB,
-        maxFilesPerJob: 25,
-        maxPdfPages: 100,
-        ocrMaxPages: 20,
+        maxFilesPerJob: 40,
+        maxPdfPages: 200,
+        ocrMaxPages: 50,
         concurrencyLimit: 2,
         priority: 3,
         checkoutEnabled: true,
@@ -469,9 +469,9 @@ export async function initializeDatabaseAndSeed(): Promise<void> {
         dailyUnitsLimit: 300,
         maxFileBytes: 100 * MB,
         maxBatchTotalBytes: 250 * MB,
-        maxFilesPerJob: 50,
-        maxPdfPages: 250,
-        ocrMaxPages: 50,
+        maxFilesPerJob: 80,
+        maxPdfPages: 500,
+        ocrMaxPages: 150,
         concurrencyLimit: 4,
         priority: 4,
         checkoutEnabled: true,
@@ -479,23 +479,30 @@ export async function initializeDatabaseAndSeed(): Promise<void> {
       {
         planId: 'BUSINESS',
         name: 'Business',
-        badge: 'Power & Teams',
-        tagline: 'High-volume processing and maximum queue priority for power users and teams.',
+        badge: 'Unlimited* Pages',
+        tagline: 'High-volume processing and maximum page capacity for power users and teams.',
         monthlyPriceCents: 2999,
         annualPriceCents: 29999,
         dailyJobsLimit: 1000,
         dailyUnitsLimit: 1500,
         maxFileBytes: 200 * MB,
         maxBatchTotalBytes: 500 * MB,
-        maxFilesPerJob: 100,
-        maxPdfPages: 500,
-        ocrMaxPages: 100,
+        maxFilesPerJob: 200,
+        maxPdfPages: 2000,
+        ocrMaxPages: 500,
         concurrencyLimit: 8,
         priority: 5,
         checkoutEnabled: true,
       },
     ])
-    .onConflictDoNothing();
+    .onConflictDoUpdate({
+      target: [planConfigs.planId],
+      set: {
+        maxPdfPages: sql`EXCLUDED.max_pdf_pages`,
+        ocrMaxPages: sql`EXCLUDED.ocr_max_pages`,
+        maxFilesPerJob: sql`EXCLUDED.max_files_per_job`,
+      },
+    });
 
   // Seed or ensure the root Super Admin account (admin@fileconvert.app) exists
   const rootEmail = env.SUPER_ADMIN_EMAIL.trim().toLowerCase();

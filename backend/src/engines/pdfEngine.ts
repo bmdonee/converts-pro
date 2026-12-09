@@ -7,11 +7,13 @@ import sharp from 'sharp';
 import {AppError} from '../api/errors.js';
 import {
   clampNumber,
+  DEFAULT_WORKER_LIMITS,
   safeExecFile,
   stripExtension,
   type EngineExecutionResult,
   type GeneratedOutputArtifact,
   type WorkerInputFile,
+  type WorkerPlanLimits,
 } from './types.js';
 
 function parseOrderedPageList(input: string, totalPages: number, maxPages = 50): number[] {
@@ -169,8 +171,11 @@ export async function runPdfEngine(params: {
   inputs: WorkerInputFile[];
   settings: Record<string, unknown>;
   workDir: string;
+  limits?: WorkerPlanLimits;
 }): Promise<EngineExecutionResult> {
-  const {toolId, inputs, settings, workDir} = params;
+  const {toolId, inputs, settings, workDir, limits = DEFAULT_WORKER_LIMITS} = params;
+  const maxStructPages = limits.maxPdfPages;
+  const maxRasterPages = limits.ocrMaxPages;
 
   switch (toolId) {
     case 'images-to-pdf': {
@@ -255,7 +260,7 @@ export async function runPdfEngine(params: {
         const srcDoc = await loadUnencryptedPdf(item.localPath);
         const pageCount = srcDoc.getPageCount();
         totalPages += pageCount;
-        if (totalPages > 50) {
+        if (totalPages > maxStructPages) {
           throw new AppError(
             'UNSUPPORTED_FORMAT',
             `Combined PDF page count (${totalPages}) exceeds the 50-page limit for Merge PDF.`,
@@ -352,7 +357,7 @@ export async function runPdfEngine(params: {
       const rangeStr = String(settings.pageRanges || '');
       const dpi = Number(settings.dpi) === 300 ? 300 : 150;
 
-      const groups = parseRequestedPages(mode, rangeStr, totalPages, 10);
+      const groups = parseRequestedPages(mode, rangeStr, totalPages, maxRasterPages);
       const targetPages = Array.from(new Set(groups.flat())).sort((a, b) => a - b);
 
       const baseName = stripExtension(input.originalName);
@@ -418,7 +423,7 @@ export async function runPdfEngine(params: {
       const rangeStr = String(settings.pageRanges || '');
       const dpi = Number(settings.dpi) === 300 ? 300 : 150;
 
-      const groups = parseRequestedPages(mode, rangeStr, totalPages, 10);
+      const groups = parseRequestedPages(mode, rangeStr, totalPages, maxRasterPages);
       const targetPages = Array.from(new Set(groups.flat())).sort((a, b) => a - b);
 
       const baseName = stripExtension(input.originalName);
@@ -478,7 +483,7 @@ export async function runPdfEngine(params: {
       const input = inputs[0];
       const srcDoc = await loadUnencryptedPdf(input.localPath);
       const totalPages = srcDoc.getPageCount();
-      if (totalPages > 50) {
+      if (totalPages > maxStructPages) {
         throw new AppError('UNSUPPORTED_FORMAT', 'Compress PDF supports up to 50 pages per document.', 400);
       }
 
@@ -488,7 +493,7 @@ export async function runPdfEngine(params: {
       const level = String(settings.compressionLevel || 'balanced').toLowerCase();
 
       if (level === 'strong') {
-        if (totalPages > 10) {
+        if (totalPages > maxRasterPages) {
           throw new AppError(
             'UNSUPPORTED_FORMAT',
             'Strong raster PDF compression is capped at 10 pages. Choose Balanced mode for up to 50 pages.',
@@ -559,7 +564,7 @@ export async function runPdfEngine(params: {
       const input = inputs[0];
       const pdfDoc = await loadUnencryptedPdf(input.localPath);
       const totalPages = pdfDoc.getPageCount();
-      if (totalPages > 50) {
+      if (totalPages > maxStructPages) {
         throw new AppError('UNSUPPORTED_FORMAT', 'Rotate PDF supports up to 50 pages.', 400);
       }
 
@@ -570,7 +575,7 @@ export async function runPdfEngine(params: {
 
       const targetSet =
         mode === 'CUSTOM'
-          ? new Set(parseOrderedPageList(rangeStr, totalPages, 50))
+          ? new Set(parseOrderedPageList(rangeStr, totalPages, maxStructPages))
           : new Set(Array.from({length: totalPages}, (_, i) => i + 1));
 
       for (let i = 0; i < totalPages; i++) {
@@ -603,12 +608,12 @@ export async function runPdfEngine(params: {
       const input = inputs[0];
       const srcDoc = await loadUnencryptedPdf(input.localPath);
       const totalPages = srcDoc.getPageCount();
-      if (totalPages > 50) {
+      if (totalPages > maxStructPages) {
         throw new AppError('UNSUPPORTED_FORMAT', 'Organize PDF supports up to 50 pages.', 400);
       }
 
       const orderStr = String(settings.pageOrder || '1');
-      const orderedPages = parseOrderedPageList(orderStr, totalPages, 50);
+      const orderedPages = parseOrderedPageList(orderStr, totalPages, maxStructPages);
 
       const outDoc = await PDFDocument.create();
       const copied = await outDoc.copyPages(
@@ -641,12 +646,12 @@ export async function runPdfEngine(params: {
       const input = inputs[0];
       const srcDoc = await loadUnencryptedPdf(input.localPath);
       const totalPages = srcDoc.getPageCount();
-      if (totalPages > 50) {
+      if (totalPages > maxStructPages) {
         throw new AppError('UNSUPPORTED_FORMAT', 'Delete PDF Pages supports up to 50 pages.', 400);
       }
 
       const delStr = String(settings.deletePages || '');
-      const toDelete = new Set(parseOrderedPageList(delStr, totalPages, 50));
+      const toDelete = new Set(parseOrderedPageList(delStr, totalPages, maxStructPages));
       const keepZeroBased: number[] = [];
 
       for (let p = 1; p <= totalPages; p++) {
@@ -691,7 +696,7 @@ export async function runPdfEngine(params: {
       const input = inputs[0];
       const pdfDoc = await loadUnencryptedPdf(input.localPath);
       const totalPages = pdfDoc.getPageCount();
-      if (totalPages > 50) {
+      if (totalPages > maxStructPages) {
         throw new AppError('UNSUPPORTED_FORMAT', 'Watermark PDF supports up to 50 pages.', 400);
       }
 
@@ -765,7 +770,7 @@ export async function runPdfEngine(params: {
       const pdfDoc = await loadUnencryptedPdf(input.localPath);
       const pages = pdfDoc.getPages();
       const totalPages = pages.length;
-      if (totalPages > 50) {
+      if (totalPages > maxStructPages) {
         throw new AppError('UNSUPPORTED_FORMAT', 'Page Numbers PDF supports up to 50 pages.', 400);
       }
 
@@ -968,7 +973,7 @@ export async function runPdfEngine(params: {
     case 'tiff-to-pdf': {
       const input = inputs[0];
       const meta = await sharp(input.localPath, {limitInputPixels: 25_000_000}).metadata();
-      const totalPages = Math.min(10, Math.max(1, meta.pages || 1));
+      const totalPages = Math.min(maxRasterPages, Math.max(1, meta.pages || 1));
       const mode = String(settings.tiffPageMode || 'ALL').toUpperCase();
       const pagesToEmbed = mode === 'FIRST' ? 1 : totalPages;
 
@@ -1016,7 +1021,7 @@ export async function runPdfEngine(params: {
       const pdfDoc = await loadUnencryptedPdf(input.localPath);
       const pages = pdfDoc.getPages();
       const totalPages = pages.length;
-      if (totalPages > 50) {
+      if (totalPages > maxStructPages) {
         throw new AppError('UNSUPPORTED_FORMAT', 'Add Signature supports PDFs up to 50 pages.', 400);
       }
 
@@ -1086,7 +1091,7 @@ export async function runPdfEngine(params: {
       const input = inputs[0];
       const pdfDoc = await loadUnencryptedPdf(input.localPath);
       const totalPages = pdfDoc.getPageCount();
-      if (totalPages > 50) {
+      if (totalPages > maxStructPages) {
         throw new AppError('UNSUPPORTED_FORMAT', 'Flatten PDF supports up to 50 pages.', 400);
       }
 
@@ -1128,7 +1133,7 @@ export async function runPdfEngine(params: {
       const input = inputs[0];
       const srcDoc = await loadUnencryptedPdf(input.localPath);
       const totalPages = srcDoc.getPageCount();
-      if (totalPages > 10) {
+      if (totalPages > maxRasterPages) {
         throw new AppError(
           'UNSUPPORTED_FORMAT',
           'Grayscale PDF is capped at 10 pages per job to ensure crisp 150 DPI rendering.',

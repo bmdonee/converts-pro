@@ -7,10 +7,12 @@ import sharp from 'sharp';
 import {AppError} from '../api/errors.js';
 import {env} from '../config/env.js';
 import {
+  DEFAULT_WORKER_LIMITS,
   safeExecFile,
   stripExtension,
   type EngineExecutionResult,
   type WorkerInputFile,
+  type WorkerPlanLimits,
 } from './types.js';
 
 const ALLOWED_LANGUAGES = new Set(['eng', 'ara', 'eng+ara']);
@@ -191,8 +193,9 @@ async function convertPdfToStyledDocx(params: {
   workDir: string;
   pageCount: number;
   lang: string;
+  timeoutMs?: number;
 }): Promise<string> {
-  const {pdfPath, outputPath, workDir, pageCount, lang} = params;
+  const {pdfPath, outputPath, workDir, pageCount, lang, timeoutMs = 180_000} = params;
 
   // Primary High-Fidelity Vector & Table Reconstruction Engine (pdf2docx / PyMuPDF):
   // Reconstructs exact PDF vector tables, cell shading (#172554 navy headers), borders, callout boxes, fonts, and colors
@@ -210,7 +213,7 @@ async function convertPdfToStyledDocx(params: {
         await safeExecFile(
           pyBin,
           [scriptPath, pdfPath, outputPath, String(pageCount)],
-          {timeoutMs: 60_000},
+          {timeoutMs},
         );
         const stat = await fs.stat(outputPath).catch(() => null);
         if (stat && stat.size > 0) {
@@ -636,8 +639,10 @@ export async function runOcrEngine(params: {
   inputs: WorkerInputFile[];
   settings: Record<string, unknown>;
   workDir: string;
+  limits?: WorkerPlanLimits;
 }): Promise<EngineExecutionResult> {
-  const {toolId, inputs, settings, workDir} = params;
+  const {toolId, inputs, settings, workDir, limits = DEFAULT_WORKER_LIMITS} = params;
+  const maxOcrPages = limits.ocrMaxPages;
   const input = inputs[0];
   if (!input) {
     throw new AppError('UNSUPPORTED_FORMAT', 'No input file provided for OCR.', 400);
@@ -726,10 +731,10 @@ export async function runOcrEngine(params: {
       );
     }
 
-    if (pageCount > 10) {
+    if (pageCount > maxOcrPages) {
       throw new AppError(
         'UNSUPPORTED_FORMAT',
-        `PDF has ${pageCount} pages, exceeding the 10-page limit for PDF to Word. Use Split PDF first.`,
+        `PDF has ${pageCount} pages, exceeding the ${maxOcrPages}-page limit for your ${limits.planId} plan. Upgrade your plan or use Split PDF first.`,
         400,
       );
     }
@@ -742,6 +747,7 @@ export async function runOcrEngine(params: {
       workDir: realWorkDir,
       pageCount,
       lang,
+      timeoutMs: limits.timeoutMs,
     });
 
     return {
@@ -773,10 +779,10 @@ export async function runOcrEngine(params: {
       );
     }
 
-    if (pageCount > 10) {
+    if (pageCount > maxOcrPages) {
       throw new AppError(
         'UNSUPPORTED_FORMAT',
-        `PDF has ${pageCount} pages, exceeding the 10-page limit for PDF to Text. Use Split PDF first.`,
+        `PDF has ${pageCount} pages, exceeding the ${maxOcrPages}-page limit for your ${limits.planId} plan. Upgrade your plan or use Split PDF first.`,
         400,
       );
     }
@@ -852,8 +858,12 @@ export async function runOcrEngine(params: {
     const pdfBytes = await fs.readFile(input.localPath);
     const srcDoc = await PDFDocument.load(pdfBytes, {ignoreEncryption: false});
     const pageCount = srcDoc.getPageCount();
-    if (pageCount > 10) {
-      throw new AppError('UNSUPPORTED_FORMAT', 'Searchable PDF is capped at 10 pages per job.', 400);
+    if (pageCount > maxOcrPages) {
+      throw new AppError(
+        'UNSUPPORTED_FORMAT',
+        `Searchable PDF is capped at ${maxOcrPages} pages on your ${limits.planId} plan.`,
+        400,
+      );
     }
 
     const realWorkDir = await fs.realpath(workDir);

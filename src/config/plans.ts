@@ -26,7 +26,7 @@ export const PLANS_CATALOG: PlanSpec[] = [
     dailyJobs: '5 guest / 10 free account tasks/day',
     maxFileSize: '25 MB per file',
     maxBatchFiles: 'Up to 20 images / 10 PDFs (50 MB total)',
-    maxPdfPages: '10 pages OCR/render · 50 pages merge/split',
+    maxPdfPages: '10 guest / 15 free account OCR pages · 75 pages merge/split',
     concurrency: '1 active task',
     retention: '1-hour hard automatic cleanup + manual delete',
     features: [
@@ -47,7 +47,7 @@ export const PLANS_CATALOG: PlanSpec[] = [
     dailyJobs: '50 tasks / day',
     maxFileSize: '50 MB per file',
     maxBatchFiles: 'Up to 25 files per batch',
-    maxPdfPages: '20 pages OCR/render · 100 pages merge/split',
+    maxPdfPages: '50 pages OCR/Word/render · 200 pages merge/split',
     concurrency: '2 concurrent tasks',
     retention: '1-hour hard automatic cleanup + manual delete',
     features: [
@@ -68,7 +68,7 @@ export const PLANS_CATALOG: PlanSpec[] = [
     dailyJobs: '200 tasks / day',
     maxFileSize: '100 MB per file',
     maxBatchFiles: 'Up to 50 files per batch',
-    maxPdfPages: '50 pages OCR/render · 250 pages merge/split',
+    maxPdfPages: '150 pages OCR/Word/render · 500 pages merge/split',
     concurrency: '4 concurrent tasks',
     retention: '1-hour hard automatic cleanup + manual delete',
     features: [
@@ -89,7 +89,7 @@ export const PLANS_CATALOG: PlanSpec[] = [
     dailyJobs: '1,000 tasks / day',
     maxFileSize: '200 MB per file',
     maxBatchFiles: 'Up to 100 files per batch',
-    maxPdfPages: '100 pages OCR/render · 500 pages merge/split',
+    maxPdfPages: 'Unlimited* (up to 500 OCR/Word pages & 2,000 merge/split pages/job)',
     concurrency: '8 concurrent tasks',
     retention: '1-hour hard automatic cleanup + manual delete',
     features: [

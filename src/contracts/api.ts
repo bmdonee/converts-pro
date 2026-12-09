@@ -283,6 +283,12 @@ export interface UsageResponse {
   bytesUsed: number;
   dailyBytesLimit: number;
   maxFileBytes: number;
+  maxBatchTotalBytes?: number;
+  maxPdfPages?: number;
+  ocrMaxPages?: number;
+  unitsUsed?: number;
+  dailyUnitsLimit?: number;
+  unitsRemaining?: number;
   activeJobsCount: number;
   concurrencyLimit: number;
   resetAt: string;

@@ -2,6 +2,24 @@ import {execFile} from 'node:child_process';
 import path from 'node:path';
 import {AppError} from '../api/errors.js';
 
+export interface WorkerPlanLimits {
+  planId: 'FREE' | 'STARTER' | 'PRO' | 'BUSINESS';
+  ocrMaxPages: number;
+  maxPdfPages: number;
+  maxArchiveEntries: number;
+  maxArchiveExpandedBytes: number;
+  timeoutMs: number;
+}
+
+export const DEFAULT_WORKER_LIMITS: WorkerPlanLimits = {
+  planId: 'FREE',
+  ocrMaxPages: 10,
+  maxPdfPages: 50,
+  maxArchiveEntries: 50,
+  maxArchiveExpandedBytes: 50 * 1024 * 1024,
+  timeoutMs: 60_000,
+};
+
 export interface WorkerInputFile {
   uploadId: string;
   originalName: string;

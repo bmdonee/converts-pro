@@ -5,15 +5,14 @@ import sharp from 'sharp';
 import {AppError} from '../api/errors.js';
 import {createZipArchive} from './pdfEngine.js';
 import {
+  DEFAULT_WORKER_LIMITS,
   safeExecFile,
   stripExtension,
   type EngineExecutionResult,
   type GeneratedOutputArtifact,
   type WorkerInputFile,
+  type WorkerPlanLimits,
 } from './types.js';
-
-const MAX_ARCHIVE_ENTRIES = 50;
-const MAX_ARCHIVE_EXPANDED_BYTES = 50 * 1024 * 1024; // 50 MB zip-bomb ceiling
 const MAX_NESTING_DEPTH = 3;
 
 function sanitizeEntryFilename(rawEntry: string): string {
@@ -35,8 +34,11 @@ export async function runArchiveAndPrivacyEngine(params: {
   inputs: WorkerInputFile[];
   settings: Record<string, unknown>;
   workDir: string;
+  limits?: WorkerPlanLimits;
 }): Promise<EngineExecutionResult> {
-  const {toolId, inputs, workDir} = params;
+  const {toolId, inputs, workDir, limits = DEFAULT_WORKER_LIMITS} = params;
+  const MAX_ARCHIVE_ENTRIES = limits.maxArchiveEntries;
+  const MAX_ARCHIVE_EXPANDED_BYTES = limits.maxArchiveExpandedBytes;
 
   // 1. Create ZIP from 1..20 uploaded files
   if (toolId === 'create-zip') {

@@ -78,7 +78,21 @@ export function ToolWorkspace({
   initialFromTool,
   compactHeroMode = false,
 }: ToolWorkspaceProps) {
-  const {api, addToast, refreshUsage} = useAppContext();
+  const {api, usage, addToast, refreshUsage} = useAppContext();
+  const effectiveTool: ToolConfig = {
+    ...tool,
+    maxFileSizeBytes: usage?.maxFileBytes
+      ? Math.max(tool.maxFileSizeBytes, usage.maxFileBytes)
+      : tool.maxFileSizeBytes,
+    maxBatchTotalBytes: usage?.maxBatchTotalBytes
+      ? Math.max(tool.maxBatchTotalBytes, usage.maxBatchTotalBytes)
+      : tool.maxBatchTotalBytes,
+    maxPages: tool.maxPages
+      ? tool.maxPages <= 10
+        ? (usage?.ocrMaxPages ?? tool.maxPages)
+        : (usage?.maxPdfPages ?? tool.maxPages)
+      : undefined,
+  };
   const isClient = useIsClient();
 
   const [uiState, setUiState] = useState<WorkspaceUiState>(initialSourceOutputId ? 'selected' : 'idle');
@@ -204,15 +218,25 @@ export function ToolWorkspace({
         stepTool.settingsKind === 'rotate-pdf') &&
       stepSettings.pageRangeMode === 'CUSTOM'
     ) {
-      const check = parsePageRanges(stepSettings.pageRanges || '', stepTool.maxPages || 10);
+      const maxP =
+        stepTool.maxPages && stepTool.maxPages <= 10
+          ? (usage?.ocrMaxPages ?? stepTool.maxPages)
+          : (usage?.maxPdfPages ?? stepTool.maxPages ?? 50);
+      const check = parsePageRanges(stepSettings.pageRanges || '', maxP);
       if (!check.valid) return `${stepLabel}: ${check.error || 'Invalid page range.'}`;
     }
     if (stepTool.settingsKind === 'organize-pdf') {
-      const check = parsePageRanges(stepSettings.pageOrder || '', stepTool.maxPages || 50);
+      const check = parsePageRanges(
+        stepSettings.pageOrder || '',
+        usage?.maxPdfPages ?? stepTool.maxPages ?? 50,
+      );
       if (!check.valid) return `${stepLabel}: ${check.error || 'Enter a valid page order such as 2, 1, 3-5.'}`;
     }
     if (stepTool.settingsKind === 'delete-pdf-pages') {
-      const check = parsePageRanges(stepSettings.deletePages || '', stepTool.maxPages || 50);
+      const check = parsePageRanges(
+        stepSettings.deletePages || '',
+        usage?.maxPdfPages ?? stepTool.maxPages ?? 50,
+      );
       if (!check.valid) return `${stepLabel}: ${check.error || 'Enter valid page numbers to delete (e.g. 2, 4-5).'}`;
     }
     if (stepTool.settingsKind === 'protect-pdf' || stepTool.settingsKind === 'unlock-pdf') {

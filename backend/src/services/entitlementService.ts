@@ -111,6 +111,9 @@ export async function getPlanEntitlementProfile(
       ...found,
       dailyJobsLimit: env.BYPASS_QUOTA_FOR_DEV ? 999999 : env.GUEST_DAILY_LIMIT,
       dailyUnitsLimit: env.BYPASS_QUOTA_FOR_DEV ? 999999 : 8,
+      maxPdfPages: 50,
+      ocrMaxPages: 10,
+      maxFilesPerJob: 10,
     };
   }
 

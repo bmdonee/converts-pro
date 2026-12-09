@@ -6,7 +6,9 @@ import {env} from '../config/env.js';
 import {getActiveToolSpec} from '../config/tools.js';
 import {db} from '../db/index.js';
 import {initializeDatabaseAndSeed} from '../db/init.js';
-import {guestSessions, jobInputs, jobOutputs, jobs, uploads} from '../db/schema.js';
+import {guestSessions, jobInputs, jobOutputs, jobs, uploads, users} from '../db/schema.js';
+import {getPlanEntitlementProfile, type PlanTierId} from '../services/entitlementService.js';
+import type {WorkerPlanLimits} from '../engines/types.js';
 import {AppError} from '../api/errors.js';
 import {verifyFileMagicBytes} from '../services/fileValidator.js';
 import {CONVERSION_QUEUE_NAME, getQueueBoss} from '../services/queueService.js';
@@ -175,20 +177,64 @@ export async function processJobById(jobId: string): Promise<void> {
     const processingStageLabel = tool.isOcr ? 'Running OCR' : 'Converting';
     await updateJobStage(job.id, processingStageLabel, 55);
 
+    // Resolve the job owner's plan limits (Guest vs. FREE / STARTER / PRO / BUSINESS / Admin)
+    let ownerPlanId: PlanTierId = 'FREE';
+    let ownerActorType: 'guest' | 'user' = 'guest';
+    if (job.ownerUserId) {
+      ownerActorType = 'user';
+      const [u] = await db
+        .select({planId: users.planId, role: users.role})
+        .from(users)
+        .where(eq(users.id, job.ownerUserId))
+        .limit(1);
+      if (u) {
+        if (u.role === 'super_admin' || u.role === 'admin') {
+          ownerPlanId = 'BUSINESS';
+        } else if (['FREE', 'STARTER', 'PRO', 'BUSINESS'].includes(u.planId)) {
+          ownerPlanId = u.planId as PlanTierId;
+        }
+      }
+    }
+    const planProfile = await getPlanEntitlementProfile(ownerPlanId, ownerActorType);
+    const limits: WorkerPlanLimits = {
+      planId: ownerPlanId,
+      ocrMaxPages: planProfile.ocrMaxPages,
+      maxPdfPages: planProfile.maxPdfPages,
+      maxArchiveEntries:
+        ownerPlanId === 'BUSINESS'
+          ? 500
+          : ownerPlanId === 'PRO'
+            ? 250
+            : ownerPlanId === 'STARTER'
+              ? 100
+              : ownerActorType === 'user'
+                ? 50
+                : 30,
+      maxArchiveExpandedBytes: planProfile.maxBatchTotalBytes,
+      timeoutMs:
+        ownerPlanId === 'BUSINESS'
+          ? 300_000
+          : ownerPlanId === 'PRO'
+            ? 180_000
+            : ownerPlanId === 'STARTER'
+              ? 90_000
+              : 60_000,
+    };
+
     const settings = (job.settings ?? {}) as Record<string, unknown>;
     const engineResult = EBOOK_ENGINE_TOOLS.has(tool.toolId)
       ? await runEbookEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir})
       : ARCHIVE_AND_PRIVACY_TOOLS.has(tool.toolId)
-        ? await runArchiveAndPrivacyEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir})
+        ? await runArchiveAndPrivacyEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir, limits})
         : DATA_ENGINE_TOOLS.has(tool.toolId)
           ? await runDataEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir})
           : tool.category === 'images'
-            ? await runImageEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir})
+            ? await runImageEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir, limits})
             : tool.category === 'pdf'
-              ? await runPdfEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir})
+              ? await runPdfEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir, limits})
               : tool.category === 'documents' && tool.toolId !== 'pdf-to-docx'
-                ? await runDocumentEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir})
-                : await runOcrEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir});
+                ? await runDocumentEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir, limits})
+                : await runOcrEngine({toolId: tool.toolId, inputs: workerInputs, settings, workDir, limits});
 
     await updateJobStage(job.id, 'Verifying & packaging output', 85);
 

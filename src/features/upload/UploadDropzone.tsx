@@ -3,6 +3,7 @@
 import React, {useCallback, useEffect, useRef, useSyncExternalStore} from 'react';
 import {ClipboardPaste, FileUp, Sparkles, Upload} from 'lucide-react';
 import {type ToolConfig} from '@/config/tools';
+import {useAppContext} from '@/components/providers/AppContext';
 import {formatBytes} from '@/lib/tool-validation';
 
 interface UploadDropzoneProps {
@@ -28,7 +29,16 @@ export function UploadDropzone({
   onLoadSampleFixture,
   showSampleAction = false,
 }: UploadDropzoneProps) {
+  const {usage} = useAppContext();
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const effectiveMaxBytes = usage?.maxFileBytes
+    ? Math.max(tool.maxFileSizeBytes, usage.maxFileBytes)
+    : tool.maxFileSizeBytes;
+  const effectiveMaxPages = tool.maxPages
+    ? tool.maxPages <= 10
+      ? (usage?.ocrMaxPages ?? tool.maxPages)
+      : (usage?.maxPdfPages ?? tool.maxPages)
+    : undefined;
   const isClient = useSyncExternalStore(
     subscribeNoop,
     () => true,
@@ -148,9 +158,13 @@ export function UploadDropzone({
       <p className="mono max-w-md text-[11px] leading-relaxed text-muted">
         {tool.allowedExtensions.map((e) => e.replace('.', '').toUpperCase()).join(', ')}
         {', '}
-        Max {formatBytes(tool.maxFileSizeBytes)} per file
+        Max {formatBytes(effectiveMaxBytes)} per file
         {tool.acceptMultiple ? `, up to ${tool.maxFiles} files` : ''}
-        {tool.maxPages ? `, max ${tool.maxPages} pages` : ''}
+        {effectiveMaxPages
+          ? effectiveMaxPages >= 500
+            ? `, up to ${effectiveMaxPages} pages (Business Tier)`
+            : `, max ${effectiveMaxPages} pages`
+          : ''}
       </p>
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
